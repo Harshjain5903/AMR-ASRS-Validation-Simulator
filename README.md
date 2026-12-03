@@ -16,7 +16,7 @@ This repository was written on a machine with Python and a C++ compiler but
 | Part | Status |
 |---|---|
 | Scenario schema, validation, generators (`warehouse_scenarios`) | Run and tested here |
-| Orchestrator, traffic, stations, recovery, stop protocol, headless engine (`warehouse_orchestrator`) | Run and tested here: 110 Python tests pass |
+| Orchestrator, traffic, stations, recovery, stop protocol, headless engine (`warehouse_orchestrator`) | Run and tested here: 111 Python tests pass |
 | Event-log checks, metrics, paired comparison (`warehouse_analysis`) | Run and tested here |
 | Benchmark sweep (`benchmarks/run_benchmark.py`) | Run here: 600 runs, 0 invalid |
 | C++ command gate and waypoint follower (header-only core of `warehouse_robot`) | Built and tested here standalone: 10 tests pass |
@@ -36,12 +36,21 @@ Requires Python 3.8+ and nothing outside the standard library (pytest for tests)
 python sim.py validate warehouse_ws/src/warehouse_scenarios/scenarios/store_then_retrieve.json
 python sim.py run      warehouse_ws/src/warehouse_scenarios/scenarios/store_then_retrieve.json --policy baseline --out runs
 python sim.py analyze  runs/store_then_retrieve_seed17_baseline.events.jsonl
+python sim.py view     warehouse_ws/src/warehouse_scenarios/scenarios/blocked_recovery.json --policy variant
 python sim.py generate --profile saturated --seed 3 -o my_scenario.json
 python sim.py compare  results/archive/baseline results/archive/variant
 
-python -m pytest                      # 110 tests, about a second
+python -m pytest                      # 111 tests, about a second
 python benchmarks/run_benchmark.py    # full sweep, about 30 s on 8 cores
 ```
+
+### Watching a run
+
+`sim.py view` runs a scenario and opens an animated replay in the browser: the
+route graph, robots coloured by state, totes, station queues, blocked paths and
+a clickable event feed, with play, speed and seek controls. The page is a single
+HTML file with its data embedded (written to `runs/`), so it needs no server.
+It replays the headless kinematic run; it is not Gazebo.
 
 C++ core tests without ROS:
 
@@ -91,7 +100,7 @@ results/                    output of the last sweep (report, raw runs, seed-1 l
 warehouse_ws/src/
   warehouse_scenarios/      JSON model, strict validation, schedule, generators, schema
   warehouse_orchestrator/   task FSM, ledger, traffic, planner, stations, recovery,
-                            deadlock detection, stop protocol, engine, CLI, ROS node
+                            deadlock detection, stop protocol, engine, CLI, replay viewer, ROS node
   warehouse_analysis/       log checker, cycle-time metrics, paired comparison
   warehouse_interfaces/     msg / srv / action definitions
   warehouse_robot/          C++ command gate, waypoint follower, adapter node

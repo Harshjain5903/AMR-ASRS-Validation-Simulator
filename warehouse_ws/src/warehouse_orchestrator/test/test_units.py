@@ -255,3 +255,22 @@ def test_ideal_stopping_distance_formula():
     v, t_r, a = 1.0, 0.20, 0.50
     assert v * t_r + v * v / (2 * a) == pytest.approx(1.20)
     assert math.isclose(300, 3600 / 12)  # one dock, 12 s service: 300 visits/h bound
+
+
+def test_replay_recording_matches_the_run(tmp_path):
+    import os
+    from warehouse_scenarios import load_scenario
+    from warehouse_orchestrator.policy import get_policy
+    from warehouse_orchestrator.viewer import write_replay
+
+    here = os.path.dirname(os.path.abspath(__file__))
+    scenario = load_scenario(os.path.join(
+        here, "..", "..", "warehouse_scenarios", "scenarios", "store_then_retrieve.json"))
+    path = str(tmp_path / "replay.html")
+    data = write_replay(scenario, get_policy("baseline"), path)
+    assert data["valid"] and data["summary"]["completed"] == 2
+    assert data["frames"][-1][3][0] == 2                     # completed counter
+    assert any(frame[2] and "e2" in frame[2][0] for frame in data["frames"])  # blocked edge shown
+    assert any("replanned" in event[2] for event in data["events"])
+    page = open(path, encoding="utf-8").read()
+    assert "__REPLAY_DATA__" not in page and '"run_id"' in page

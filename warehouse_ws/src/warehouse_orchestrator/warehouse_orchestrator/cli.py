@@ -39,6 +39,15 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--dt", type=float, default=0.1)
     p.add_argument("--check-invariants", action="store_true")
 
+    p = sub.add_parser("view", help="run a scenario and write an animated HTML replay")
+    p.add_argument("scenario")
+    p.add_argument("--policy", default="baseline", choices=sorted(PRESETS))
+    p.add_argument("--out", default="runs", help="directory for the replay page")
+    p.add_argument("-o", "--output", help="exact path for the replay page")
+    p.add_argument("--sample", type=float, default=0.2,
+                   help="simulated seconds between recorded frames")
+    p.add_argument("--no-open", action="store_true", help="do not open a browser")
+
     p = sub.add_parser("generate", help="write a seeded benchmark scenario")
     p.add_argument("--profile", default="saturated", choices=sorted(PROFILES))
     p.add_argument("--seed", type=int, default=1)
@@ -84,6 +93,22 @@ def main(argv: Optional[List[str]] = None) -> int:
             "problems")}, indent=2))
         print("events:   %s\nmanifest: %s" % (result.events_path, result.manifest_path))
         return 0 if result.valid else 1
+
+    if args.command == "view":
+        scenario = _load(args.scenario)
+        if scenario is None:
+            return 2
+        from .viewer import default_path, write_replay
+        policy = get_policy(args.policy)
+        path = args.output or default_path(args.out, scenario, policy)
+        data = write_replay(scenario, policy, path, sample_s=args.sample)
+        print("replay: %s (%d frames, %d events, valid=%s)"
+              % (path, len(data["frames"]), len(data["events"]), data["valid"]))
+        if not args.no_open:
+            import os
+            import webbrowser
+            webbrowser.open("file://" + os.path.abspath(path))
+        return 0
 
     if args.command == "generate":
         doc = make_benchmark(args.seed, args.profile, args.fleet)

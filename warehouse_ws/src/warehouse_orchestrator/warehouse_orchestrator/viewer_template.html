@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMR/ASRS simulation replay</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --panel: #ffffff; --line: #d9dde3; --text: #1c2430; --muted: #667085;
+    --edge: #b6bec9; --node: #8a94a3; --floor: #fbfcfd;
+    --blue: #2563eb; --amber: #d97706; --teal: #0d9488; --red: #dc2626;
+    --purple: #7c3aed; --grey: #94a3b8; --green: #16a34a; --tote: #f59e0b;
+    --rcv: #16a34a; --sto: #d97706; --shp: #dc2626; --gen: #6366f1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1318; --panel: #171c23; --line: #2a323d; --text: #e6eaf0; --muted: #93a0b2;
+      --edge: #46505e; --node: #6b7686; --floor: #12171d;
+      --blue: #60a5fa; --amber: #fbbf24; --teal: #2dd4bf; --red: #f87171;
+      --purple: #a78bfa; --grey: #64748b; --green: #4ade80; --tote: #fbbf24;
+      --rcv: #4ade80; --sto: #fbbf24; --shp: #f87171; --gen: #818cf8;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); display: flex; flex-direction: column;
+         font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel);
+           display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; }
+  h1 { font-size: 16px; margin: 0; font-weight: 650; }
+  .meta { color: var(--muted); }
+  .meta b { color: var(--text); font-weight: 600; }
+  main { flex: 1; min-height: 0; display: flex; }
+  #stage { flex: 1; min-width: 0; position: relative; background: var(--floor); }
+  canvas#map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  aside { width: 340px; border-left: 1px solid var(--line); background: var(--panel);
+          display: flex; flex-direction: column; min-height: 0; }
+  section { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+       margin: 0 0 8px; font-weight: 600; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .tile b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .tile span { color: var(--muted); font-size: 11px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  td { padding: 3px 0; vertical-align: middle; }
+  td.r { text-align: right; color: var(--muted); white-space: nowrap; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+         margin-right: 7px; vertical-align: -1px; }
+  .sq { border-radius: 2px; }
+  .tag { font-size: 11px; color: var(--muted); }
+  #feedwrap { flex: 1; min-height: 0; display: flex; flex-direction: column; border-bottom: 0; }
+  #feed { flex: 1; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+  #feed li { display: flex; gap: 8px; padding: 3px 4px; border-radius: 4px; cursor: pointer; }
+  #feed li:hover { background: var(--bg); }
+  #feed time { color: var(--muted); font-variant-numeric: tabular-nums; flex: 0 0 52px; }
+  .c-fault, .c-fail { color: var(--red); } .c-warn { color: var(--amber); }
+  .c-ok, .c-done { color: var(--green); } .c-info { color: var(--muted); }
+  footer { border-top: 1px solid var(--line); background: var(--panel); padding: 8px 16px 12px; }
+  .controls { display: flex; align-items: center; gap: 12px; }
+  button, select { font: inherit; color: var(--text); background: var(--bg);
+                   border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+  button:hover, select:hover { border-color: var(--muted); }
+  #play { min-width: 76px; font-weight: 600; }
+  #clock { font-variant-numeric: tabular-nums; min-width: 150px; }
+  .track { flex: 1; position: relative; }
+  canvas#marks { display: block; width: 100%; height: 14px; }
+  input[type=range] { width: 100%; margin: 0; accent-color: var(--blue); }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 12px;
+            margin-top: 6px; }
+  @media (max-width: 860px) { main { flex-direction: column; } aside { width: auto; max-height: 45%;
+            border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>AMR/ASRS simulation replay</h1>
+  <span class="meta" id="runmeta"></span>
+  <span class="meta" id="result"></span>
+</header>
+<main>
+  <div id="stage"><canvas id="map"></canvas></div>
+  <aside>
+    <section>
+      <h2>Tasks so far</h2>
+      <div class="tiles">
+        <div class="tile"><b id="n-done">0</b><span>completed</span></div>
+        <div class="tile"><b id="n-open">0</b><span>open</span></div>
+        <div class="tile"><b id="n-fail">0</b><span>failed</span></div>
+        <div class="tile"><b id="n-rate">–</b><span>per hour</span></div>
+      </div>
+    </section>
+    <section><h2>Robots</h2><table id="robots"></table></section>
+    <section><h2>Stations</h2><table id="stations"></table></section>
+    <section id="feedwrap"><h2>Events (click to jump)</h2><ul id="feed"></ul></section>
+  </aside>
+</main>
+<footer>
+  <div class="controls">
+    <button id="play">Pause</button>
+    <select id="speed" aria-label="Playback speed">
+      <option value="1">1×</option><option value="4">4×</option>
+      <option value="16">16×</option><option value="64">64×</option>
+    </select>
+    <span id="clock"></span>
+    <div class="track">
+      <canvas id="marks"></canvas>
+      <input id="seek" type="range" min="0" step="1" value="0" aria-label="Simulated time">
+    </div>
+  </div>
+  <div class="legend" id="legend"></div>
+</footer>
+
+<script id="replay-data" type="application/json">/*__REPLAY_DATA__*/null</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("replay-data").textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  if (!D) { document.body.textContent = "No replay data embedded. Generate this page with: python sim.py view <scenario.json>"; return; }
+
+  // ---- data preparation ---------------------------------------------------
+  var F = D.frames, N = F.length, DT = D.sample_s, T_END = (N - 1) * DT;
+  for (var i = 1; i < N; i++) {           // carry unchanged state forward
+    if (F[i][1] === null) F[i][1] = F[i - 1][1];
+    if (F[i][2] === null) F[i][2] = F[i - 1][2];
+  }
+  var nodes = {}, edges = {};
+  D.nodes.forEach(function (n) { nodes[n[0]] = { x: n[1], y: n[2], parking: n[3] }; });
+  D.edges.forEach(function (e) { edges[e[0]] = { a: nodes[e[1]], b: nodes[e[2]], directed: e[3], len: e[4] }; });
+  var STATUS_VAR = ["--grey", "--blue", "--amber", "--teal", "--purple", "--red", "--red",
+                    "--grey", "--purple", "--red"];
+  var LEGEND = [["--grey", "Idle / parking"], ["--blue", "Moving"], ["--amber", "Waiting for path"],
+                ["--teal", "At station"], ["--purple", "Recovering / retreating"],
+                ["--red", "Stopped / no route / held"]];
+  var KIND_VAR = { receiving: "--rcv", storage: "--sto", shipping: "--shp", generic: "--gen" };
+  var css = getComputedStyle(document.documentElement);
+  function col(name) { return css.getPropertyValue(name).trim(); }
+  function esc(v) { return String(v).replace(/[&<>"']/g, function (ch) { return "&#" + ch.charCodeAt(0) + ";"; }); }
+  function fmt(t) { var m = Math.floor(t / 60), s = t - m * 60; return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s.toFixed(1); }
+
+  // ---- header and static side panel ---------------------------------------
+  $("runmeta").innerHTML = "Scenario <b>" + esc(D.scenario) + "</b> · policy <b>" + esc(D.policy) +
+    "</b> · " + D.robots.length + " robot" + (D.robots.length === 1 ? "" : "s") +
+    (D.valid ? "" : " · <b class='c-fail'>INVALID RUN: " + esc(D.end_reason) + "</b>");
+  var S = D.summary;
+  $("result").innerHTML = "Measured: <b>" + S.throughput_per_sim_hour + "</b> tasks per simulated hour" +
+    (S.median_cycle_s != null ? " · median cycle <b>" + S.median_cycle_s + " s</b>" : "") +
+    " · <b>" + (S.deadlocks_detected || 0) + "</b> deadlocks · <b>" + (S.route_replans || 0) + "</b> replans";
+  $("robots").innerHTML = D.robots.map(function (id, k) {
+    return "<tr><td><span class='dot' id='rd" + k + "'></span><b>" + esc(id) + "</b></td><td id='rs" + k +
+           "'></td><td class='r' id='rt" + k + "'></td></tr>"; }).join("");
+  $("stations").innerHTML = D.stations.map(function (s, k) {
+    return "<tr><td><span class='dot sq' style='background:" + col(KIND_VAR[s[2]] || "--gen") + "'></span><b>" +
+           esc(s[0]) + "</b></td><td class='r' id='ss" + k + "'></td></tr>"; }).join("");
+  $("legend").innerHTML = LEGEND.map(function (g) {
+    return "<span><span class='dot' style='background:" + col(g[0]) + "'></span>" + g[1] + "</span>"; })
+    .concat(["<span><span class='dot sq' style='background:" + col("--tote") + "'></span>Carrying a tote</span>",
+             "<span><span style='color:" + col("--red") + "'>- - -</span> Blocked path</span>"]).join("");
+
+  // ---- map ----------------------------------------------------------------
+  var map = $("map"), ctx = map.getContext("2d"), view = { s: 1, ox: 0, oy: 0, w: 0, h: 0 };
+  var xs = D.nodes.map(function (n) { return n[1]; }), ys = D.nodes.map(function (n) { return n[2]; });
+  var bx = [Math.min.apply(0, xs), Math.max.apply(0, xs)], by = [Math.min.apply(0, ys), Math.max.apply(0, ys)];
+  function resize() {
+    var r = map.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    map.width = Math.round(r.width * dpr); map.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var pad = 56, w = Math.max(bx[1] - bx[0], 1), h = Math.max(by[1] - by[0], 1);
+    view.s = Math.min((r.width - 2 * pad) / w, (r.height - 2 * pad) / h);
+    view.ox = (r.width - w * view.s) / 2 - bx[0] * view.s;
+    view.oy = (r.height + h * view.s) / 2 + by[0] * view.s;    // y is up in the world
+    view.w = r.width; view.h = r.height;
+    var mk = $("marks"), mr = mk.getBoundingClientRect();
+    mk.width = Math.round(mr.width * dpr); mk.height = Math.round(mr.height * dpr);
+    drawMarks(); dirty = true;
+  }
+  function X(x) { return view.ox + x * view.s; }
+  function Y(y) { return view.oy - y * view.s; }
+
+  function drawStatic(closed) {
+    var blocked = {}; closed[0].forEach(function (id) { blocked[id] = 1; });
+    ctx.lineCap = "round";
+    Object.keys(edges).forEach(function (id) {
+      var e = edges[id];
+      ctx.beginPath(); ctx.moveTo(X(e.a.x), Y(e.a.y)); ctx.lineTo(X(e.b.x), Y(e.b.y));
+      if (blocked[id]) { ctx.strokeStyle = col("--red"); ctx.lineWidth = 4; ctx.setLineDash([8, 7]); }
+      else { ctx.strokeStyle = col("--edge"); ctx.lineWidth = 3; ctx.setLineDash([]); }
+      ctx.stroke(); ctx.setLineDash([]);
+      if (e.directed) {                       // chevron at the midpoint, pointing a -> b
+        var mx = (X(e.a.x) + X(e.b.x)) / 2, my = (Y(e.a.y) + Y(e.b.y)) / 2;
+        var a = Math.atan2(Y(e.b.y) - Y(e.a.y), X(e.b.x) - X(e.a.x));
+        ctx.save(); ctx.translate(mx, my); ctx.rotate(a); ctx.beginPath();
+        ctx.moveTo(-5, -5); ctx.lineTo(3, 0); ctx.lineTo(-5, 5); ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+      }
+    });
+    closed[1].forEach(function (o) {          // physical obstacle on an edge
+      var e = edges[o[0]]; if (!e) return;
+      var f = e.len ? o[1] / e.len : 0.5, px = X(e.a.x + (e.b.x - e.a.x) * f), py = Y(e.a.y + (e.b.y - e.a.y) * f);
+      ctx.fillStyle = col("--red"); ctx.fillRect(px - 7, py - 7, 14, 14);
+    });
+    ctx.font = "11px -apple-system, Segoe UI, sans-serif"; ctx.textAlign = "center";
+    D.nodes.forEach(function (n) {
+      var px = X(n[1]), py = Y(n[2]);
+      if (n[3]) { ctx.strokeStyle = col("--node"); ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]);
+                  ctx.strokeRect(px - 11, py - 11, 22, 22); ctx.setLineDash([]); }
+      ctx.fillStyle = col("--node"); ctx.beginPath(); ctx.arc(px, py, 3.5, 0, 6.2832); ctx.fill();
+    });
+  }
+  function drawStations(st) {
+    D.stations.forEach(function (s, k) {
+      var n = nodes[s[1]], px = X(n.x), py = Y(n.y), c = col(KIND_VAR[s[2]] || "--gen"), v = st[k];
+      ctx.globalAlpha = v[2] ? 0.22 : 0.08; ctx.fillStyle = c;
+      ctx.fillRect(px - 20, py - 20, 40, 40); ctx.globalAlpha = 1;
+      ctx.strokeStyle = v[2] ? c : col("--grey"); ctx.lineWidth = 2;
+      if (!v[2]) ctx.setLineDash([4, 4]);
+      ctx.strokeRect(px - 20, py - 20, 40, 40); ctx.setLineDash([]);
+      ctx.fillStyle = col("--text"); ctx.font = "600 12px -apple-system, Segoe UI, sans-serif";
+      ctx.textAlign = "center"; ctx.fillText(s[0], px, py - 27);
+      ctx.fillStyle = col("--muted"); ctx.font = "11px -apple-system, Segoe UI, sans-serif";
+      ctx.fillText(v[2] ? (v[0] ? v[0] + " waiting" : "") : "offline", px, py + 34);
+    });
+  }
+  function lerpAngle(a, b, f) { var d = Math.atan2(Math.sin(b - a), Math.cos(b - a)); return a + d * f; }
+  function drawRobots(A, B, f) {
+    var rad = Math.min(Math.max(D.radius_m * view.s, 9), 16);
+    D.robots.forEach(function (id, k) {
+      var a = A[0][k], b = B[0][k];
+      var px = X(a[0] + (b[0] - a[0]) * f), py = Y(a[1] + (b[1] - a[1]) * f), yaw = lerpAngle(a[2], b[2], f);
+      var c = col(STATUS_VAR[a[3]]);
+      ctx.save(); ctx.translate(px, py);
+      ctx.fillStyle = c; ctx.beginPath(); ctx.arc(0, 0, rad, 0, 6.2832); ctx.fill();
+      ctx.strokeStyle = col("--panel"); ctx.lineWidth = 2; ctx.stroke();
+      if (a[3] === 6) { ctx.strokeStyle = col("--red"); ctx.lineWidth = 2; ctx.beginPath();
+                        ctx.arc(0, 0, rad + 5, 0, 6.2832); ctx.stroke(); }
+      ctx.rotate(-yaw);                        // screen y is flipped
+      ctx.fillStyle = col("--panel"); ctx.beginPath();
+      ctx.moveTo(rad - 1, 0); ctx.lineTo(rad * 0.35, -rad * 0.42); ctx.lineTo(rad * 0.35, rad * 0.42); ctx.fill();
+      if (a[4]) { ctx.fillStyle = col("--tote"); ctx.strokeStyle = col("--panel"); ctx.lineWidth = 1.5;
+                  ctx.fillRect(-rad * 0.62, -rad * 0.42, rad * 0.84, rad * 0.84);
+                  ctx.strokeRect(-rad * 0.62, -rad * 0.42, rad * 0.84, rad * 0.84); }
+      ctx.restore();
+      ctx.fillStyle = col("--text"); ctx.font = "600 12px -apple-system, Segoe UI, sans-serif";
+      ctx.textAlign = "center"; ctx.fillText(id, px, py - rad - 7);
+    });
+  }
+
+  // ---- timeline marks -----------------------------------------------------
+  function drawMarks() {
+    var mk = $("marks"), c = mk.getContext("2d"), dpr = window.devicePixelRatio || 1;
+    var w = mk.width / dpr, h = mk.height / dpr, inset = 8;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    function px(t) { return inset + (w - 2 * inset) * Math.min(Math.max(t / (T_END || 1), 0), 1); }
+    c.fillStyle = col("--line"); c.fillRect(px(D.window[0]), h - 4, px(D.window[1]) - px(D.window[0]), 3);
+    D.events.forEach(function (e) {
+      if (e[1] !== "fault" && e[1] !== "fail") return;
+      c.fillStyle = col("--red"); c.fillRect(px(e[0]) - 1, 1, 2, h - 6);
+    });
+  }
+
+  // ---- side panel updates -------------------------------------------------
+  var feedCount = -1;
+  function eventsUpTo(t) { var lo = 0, hi = D.events.length;
+    while (lo < hi) { var m = (lo + hi) >> 1; if (D.events[m][0] <= t) lo = m + 1; else hi = m; } return lo; }
+  function updatePanel(A, t) {
+    var c = A[3];
+    $("n-done").textContent = c[0]; $("n-fail").textContent = c[1]; $("n-open").textContent = c[2];
+    $("n-rate").textContent = t >= 30 ? (c[0] / (t / 3600)).toFixed(0) : "–";
+    D.robots.forEach(function (id, k) {
+      var r = A[0][k];
+      $("rd" + k).style.background = col(STATUS_VAR[r[3]]);
+      $("rs" + k).textContent = D.statuses[r[3]];
+      $("rt" + k).textContent = (r[5] || "") + (r[4] ? " ▣" : "");
+    });
+    D.stations.forEach(function (s, k) {
+      var v = A[1][k];
+      $("ss" + k).textContent = v[2] ? (v[1] + "/" + s[3] + " busy · " + v[0] + " waiting · " + v[3] + " totes") : "offline";
+    });
+    var n = eventsUpTo(t);
+    if (n !== feedCount) {
+      feedCount = n;
+      var html = "";
+      for (var i = n - 1; i >= Math.max(0, n - 80); i--) {
+        var e = D.events[i];
+        html += "<li data-t='" + e[0] + "'><time>" + fmt(e[0]) + "</time><span class='c-" + e[1] + "'>" + esc(e[2]) + "</span></li>";
+      }
+      $("feed").innerHTML = html;
+    }
+  }
+
+  // ---- playback -----------------------------------------------------------
+  var t = 0, playing = true, speed = 1, last = null, dirty = true, seek = $("seek");
+  seek.max = N - 1;
+  function render() {
+    var fi = Math.min(t / DT, N - 1), i0 = Math.floor(fi), i1 = Math.min(i0 + 1, N - 1), f = fi - i0;
+    var A = F[i0], B = F[i1];
+    ctx.clearRect(0, 0, view.w, view.h);
+    drawStatic(A[2]); drawStations(A[1]); drawRobots(A, B, f);
+    updatePanel(A, t);
+    $("clock").textContent = fmt(t) + " / " + fmt(T_END) + (t >= D.window[0] && t < D.window[1] ? "" : "  (outside window)");
+    if (document.activeElement !== seek) seek.value = i0;
+  }
+  function tick(now) {
+    if (last !== null && playing) {
+      t += Math.min((now - last) / 1000, 0.1) * speed;
+      if (t >= T_END) { t = T_END; playing = false; $("play").textContent = "Replay"; }
+      dirty = true;
+    }
+    last = now;
+    if (dirty) { render(); dirty = false; }
+    requestAnimationFrame(tick);
+  }
+  $("play").onclick = function () {
+    if (!playing && t >= T_END) t = 0;
+    playing = !playing; this.textContent = playing ? "Pause" : "Play"; dirty = true;
+  };
+  $("speed").onchange = function () { speed = +this.value; };
+  seek.oninput = function () { t = +this.value * DT; dirty = true;
+    if (t < T_END && !playing) $("play").textContent = "Play"; };
+  $("feed").onclick = function (ev) {
+    var li = ev.target.closest("li"); if (!li) return;
+    t = Math.max(0, +li.dataset.t - 1); dirty = true;
+  };
+  document.addEventListener("keydown", function (ev) {
+    if (ev.target.tagName === "SELECT") return;
+    if (ev.code === "Space") { ev.preventDefault(); $("play").click(); }
+    if (ev.code === "ArrowRight") { t = Math.min(T_END, t + 5); dirty = true; }
+    if (ev.code === "ArrowLeft") { t = Math.max(0, t - 5); dirty = true; }
+  });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
+    css = getComputedStyle(document.documentElement); location.reload(); });
+  // Long runs are dull at 1x: start faster when the run is longer than 5 minutes.
+  if (T_END > 300) { speed = 16; $("speed").value = "16"; }
+  // Optional deep link: replay.html#t=600 opens paused at 600 simulated seconds.
+  var jump = /[#&]t=([0-9.]+)/.exec(location.hash);
+  if (jump) { t = Math.min(+jump[1], T_END); playing = false; $("play").textContent = "Play"; }
+  window.addEventListener("resize", resize);
+  resize(); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
