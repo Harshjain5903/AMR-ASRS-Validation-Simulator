@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>warehouse_bringup</name>
+  <version>0.1.0</version>
+  <description>Launch files that start Gazebo, the bridge, robot adapters and the orchestrator.</description>
+  <maintainer email="maintainer@example.com">Maintainer</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>warehouse_description</exec_depend>
+  <exec_depend>warehouse_gazebo</exec_depend>
+  <exec_depend>warehouse_robot</exec_depend>
+  <exec_depend>warehouse_orchestrator</exec_depend>
+  <exec_depend>warehouse_scenarios</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
