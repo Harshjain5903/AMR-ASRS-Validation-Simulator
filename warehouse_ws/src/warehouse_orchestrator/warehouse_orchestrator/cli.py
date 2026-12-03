@@ -105,9 +105,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         print("replay: %s (%d frames, %d events, valid=%s)"
               % (path, len(data["frames"]), len(data["events"]), data["valid"]))
         if not args.no_open:
-            import os
+            import pathlib
             import webbrowser
-            webbrowser.open("file://" + os.path.abspath(path))
+            # as_uri() percent-encodes spaces and other characters in the path
+            webbrowser.open(pathlib.Path(path).resolve().as_uri())
         return 0
 
     if args.command == "generate":
