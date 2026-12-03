@@ -1,0 +1,4912 @@
+{
+ "schema_version": 1,
+ "scenario_id": "bench_saturated",
+ "description": "Generated benchmark workload, profile saturated",
+ "seed": 1,
+ "measurement": {
+  "warmup_s": 120.0,
+  "window_s": 1800.0,
+  "drain": false
+ },
+ "nodes": [
+  {
+   "id": "a0",
+   "x_m": 0.0,
+   "y_m": 4.0
+  },
+  {
+   "id": "b0",
+   "x_m": 0.0,
+   "y_m": 0.0
+  },
+  {
+   "id": "a1",
+   "x_m": 4.0,
+   "y_m": 4.0
+  },
+  {
+   "id": "b1",
+   "x_m": 4.0,
+   "y_m": 0.0
+  },
+  {
+   "id": "a2",
+   "x_m": 8.0,
+   "y_m": 4.0
+  },
+  {
+   "id": "b2",
+   "x_m": 8.0,
+   "y_m": 0.0
+  },
+  {
+   "id": "a3",
+   "x_m": 12.0,
+   "y_m": 4.0
+  },
+  {
+   "id": "b3",
+   "x_m": 12.0,
+   "y_m": 0.0
+  },
+  {
+   "id": "a4",
+   "x_m": 16.0,
+   "y_m": 4.0
+  },
+  {
+   "id": "b4",
+   "x_m": 16.0,
+   "y_m": 0.0
+  },
+  {
+   "id": "a5",
+   "x_m": 20.0,
+   "y_m": 4.0
+  },
+  {
+   "id": "b5",
+   "x_m": 20.0,
+   "y_m": 0.0
+  },
+  {
+   "id": "n_p1",
+   "x_m": 0.0,
+   "y_m": 6.0,
+   "parking": true
+  },
+  {
+   "id": "n_rcv1",
+   "x_m": 0.0,
+   "y_m": -2.0
+  },
+  {
+   "id": "n_sto1",
+   "x_m": 4.0,
+   "y_m": 6.0
+  },
+  {
+   "id": "n_rcv2",
+   "x_m": 4.0,
+   "y_m": -2.0
+  },
+  {
+   "id": "n_sto2",
+   "x_m": 8.0,
+   "y_m": 6.0
+  },
+  {
+   "id": "n_p3",
+   "x_m": 8.0,
+   "y_m": -2.0,
+   "parking": true
+  },
+  {
+   "id": "n_sto3",
+   "x_m": 12.0,
+   "y_m": 6.0
+  },
+  {
+   "id": "n_p4",
+   "x_m": 12.0,
+   "y_m": -2.0,
+   "parking": true
+  },
+  {
+   "id": "n_sto4",
+   "x_m": 16.0,
+   "y_m": 6.0
+  },
+  {
+   "id": "n_shp1",
+   "x_m": 16.0,
+   "y_m": -2.0
+  },
+  {
+   "id": "n_p2",
+   "x_m": 20.0,
+   "y_m": 6.0,
+   "parking": true
+  },
+  {
+   "id": "n_shp2",
+   "x_m": 20.0,
+   "y_m": -2.0
+  }
+ ],
+ "edges": [
+  {
+   "id": "er0",
+   "a": "a0",
+   "b": "b0"
+  },
+  {
+   "id": "er1",
+   "a": "a1",
+   "b": "b1"
+  },
+  {
+   "id": "ea0",
+   "a": "a0",
+   "b": "a1"
+  },
+  {
+   "id": "eb0",
+   "a": "b0",
+   "b": "b1"
+  },
+  {
+   "id": "er2",
+   "a": "a2",
+   "b": "b2"
+  },
+  {
+   "id": "ea1",
+   "a": "a1",
+   "b": "a2"
+  },
+  {
+   "id": "eb1",
+   "a": "b1",
+   "b": "b2"
+  },
+  {
+   "id": "er3",
+   "a": "a3",
+   "b": "b3"
+  },
+  {
+   "id": "ea2",
+   "a": "a2",
+   "b": "a3"
+  },
+  {
+   "id": "eb2",
+   "a": "b2",
+   "b": "b3"
+  },
+  {
+   "id": "er4",
+   "a": "a4",
+   "b": "b4"
+  },
+  {
+   "id": "ea3",
+   "a": "a3",
+   "b": "a4"
+  },
+  {
+   "id": "eb3",
+   "a": "b3",
+   "b": "b4"
+  },
+  {
+   "id": "er5",
+   "a": "a5",
+   "b": "b5"
+  },
+  {
+   "id": "ea4",
+   "a": "a4",
+   "b": "a5"
+  },
+  {
+   "id": "eb4",
+   "a": "b4",
+   "b": "b5"
+  },
+  {
+   "id": "es_p1",
+   "a": "a0",
+   "b": "n_p1"
+  },
+  {
+   "id": "es_rcv1",
+   "a": "b0",
+   "b": "n_rcv1"
+  },
+  {
+   "id": "es_sto1",
+   "a": "a1",
+   "b": "n_sto1"
+  },
+  {
+   "id": "es_rcv2",
+   "a": "b1",
+   "b": "n_rcv2"
+  },
+  {
+   "id": "es_sto2",
+   "a": "a2",
+   "b": "n_sto2"
+  },
+  {
+   "id": "es_p3",
+   "a": "b2",
+   "b": "n_p3"
+  },
+  {
+   "id": "es_sto3",
+   "a": "a3",
+   "b": "n_sto3"
+  },
+  {
+   "id": "es_p4",
+   "a": "b3",
+   "b": "n_p4"
+  },
+  {
+   "id": "es_sto4",
+   "a": "a4",
+   "b": "n_sto4"
+  },
+  {
+   "id": "es_shp1",
+   "a": "b4",
+   "b": "n_shp1"
+  },
+  {
+   "id": "es_p2",
+   "a": "a5",
+   "b": "n_p2"
+  },
+  {
+   "id": "es_shp2",
+   "a": "b5",
+   "b": "n_shp2"
+  }
+ ],
+ "robots": [
+  {
+   "id": "r1",
+   "start_node": "n_p1",
+   "tote_capacity": 1
+  },
+  {
+   "id": "r2",
+   "start_node": "n_p2",
+   "tote_capacity": 1
+  },
+  {
+   "id": "r3",
+   "start_node": "n_p3",
+   "tote_capacity": 1
+  },
+  {
+   "id": "r4",
+   "start_node": "n_p4",
+   "tote_capacity": 1
+  }
+ ],
+ "stations": [
+  {
+   "id": "rcv1",
+   "node": "n_rcv1",
+   "slots": 1,
+   "service_s": 3.0,
+   "kind": "receiving"
+  },
+  {
+   "id": "sto1",
+   "node": "n_sto1",
+   "slots": 1,
+   "service_s": 5.0,
+   "kind": "storage"
+  },
+  {
+   "id": "rcv2",
+   "node": "n_rcv2",
+   "slots": 1,
+   "service_s": 3.0,
+   "kind": "receiving"
+  },
+  {
+   "id": "sto2",
+   "node": "n_sto2",
+   "slots": 1,
+   "service_s": 5.0,
+   "kind": "storage"
+  },
+  {
+   "id": "sto3",
+   "node": "n_sto3",
+   "slots": 1,
+   "service_s": 5.0,
+   "kind": "storage"
+  },
+  {
+   "id": "sto4",
+   "node": "n_sto4",
+   "slots": 1,
+   "service_s": 5.0,
+   "kind": "storage"
+  },
+  {
+   "id": "shp1",
+   "node": "n_shp1",
+   "slots": 1,
+   "service_s": 4.0,
+   "kind": "shipping"
+  },
+  {
+   "id": "shp2",
+   "node": "n_shp2",
+   "slots": 1,
+   "service_s": 4.0,
+   "kind": "shipping"
+  }
+ ],
+ "initial_inventory": [
+  {
+   "item_id": "tote0000",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0001",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0002",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0003",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0004",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0005",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0006",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0007",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0008",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0009",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0010",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0011",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0012",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0013",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0014",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0015",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0016",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0017",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0018",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0019",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0020",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0021",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0022",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0023",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0024",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0025",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0026",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0027",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0028",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0029",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0030",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0031",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0032",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0033",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0034",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0035",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0036",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0037",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0038",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0039",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0040",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0041",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0042",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0043",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0044",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0045",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0046",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0047",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0048",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0049",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0050",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0051",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0052",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0053",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0054",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0055",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0056",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0057",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0058",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0059",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0060",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0061",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0062",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0063",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0064",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0065",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0066",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0067",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0068",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0069",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0070",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0071",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0072",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0073",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0074",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0075",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0076",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0077",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0078",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0079",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0080",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0081",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0082",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0083",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0084",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0085",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0086",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0087",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0088",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0089",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0090",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0091",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0092",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0093",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0094",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0095",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0096",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0097",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0098",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0099",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0100",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0101",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0102",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0103",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0104",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0105",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0106",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0107",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0108",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0109",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0110",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0111",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0112",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0113",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0114",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0115",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0116",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0117",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0118",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0119",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0120",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0121",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0122",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0123",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0124",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0125",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0126",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0127",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0128",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0129",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0130",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0131",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0132",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0133",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0134",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0135",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0136",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0137",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0138",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0139",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0140",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0141",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0142",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0143",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0144",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0145",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0146",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0147",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0148",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0149",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0150",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0151",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0152",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0153",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0154",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0155",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0156",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0157",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0158",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0159",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0160",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0161",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0162",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0163",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0164",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0165",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0166",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0167",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0168",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0169",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0170",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0171",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0172",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0173",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0174",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0175",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0176",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0177",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0178",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0179",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0180",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0181",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0182",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0183",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0184",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0185",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0186",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0187",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0188",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0189",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0190",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0191",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0192",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0193",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0194",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0195",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0196",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0197",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0198",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0199",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0200",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0201",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0202",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0203",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0204",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0205",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0206",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0207",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0208",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0209",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0210",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0211",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0212",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0213",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0214",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0215",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0216",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0217",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0218",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0219",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0220",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0221",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0222",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0223",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0224",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0225",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0226",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0227",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0228",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0229",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0230",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0231",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0232",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0233",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0234",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0235",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0236",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0237",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0238",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0239",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0240",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0241",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0242",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0243",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0244",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0245",
+   "station_id": "sto3"
+  },
+  {
+   "item_id": "tote0246",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0247",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0248",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0249",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0250",
+   "station_id": "sto2"
+  },
+  {
+   "item_id": "tote0251",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0252",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0253",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0254",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0255",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0256",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0257",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0258",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0259",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0260",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0261",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0262",
+   "station_id": "sto1"
+  },
+  {
+   "item_id": "tote0263",
+   "station_id": "rcv2"
+  },
+  {
+   "item_id": "tote0264",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0265",
+   "station_id": "sto4"
+  },
+  {
+   "item_id": "tote0266",
+   "station_id": "rcv1"
+  },
+  {
+   "item_id": "tote0267",
+   "station_id": "sto4"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "t0000",
+   "kind": "retrieve",
+   "release_s": 0.267,
+   "item_id": "tote0000",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0001",
+   "kind": "retrieve",
+   "release_s": 3.497,
+   "item_id": "tote0001",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0002",
+   "kind": "store",
+   "release_s": 20.921,
+   "item_id": "tote0002",
+   "source": "rcv2",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0003",
+   "kind": "store",
+   "release_s": 36.298,
+   "item_id": "tote0003",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0004",
+   "kind": "store",
+   "release_s": 41.987,
+   "item_id": "tote0004",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0005",
+   "kind": "store",
+   "release_s": 49.498,
+   "item_id": "tote0005",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0006",
+   "kind": "store",
+   "release_s": 52.538,
+   "item_id": "tote0006",
+   "source": "rcv2",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0007",
+   "kind": "store",
+   "release_s": 58.442,
+   "item_id": "tote0007",
+   "source": "rcv1",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0008",
+   "kind": "store",
+   "release_s": 80.269,
+   "item_id": "tote0008",
+   "source": "rcv2",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0009",
+   "kind": "retrieve",
+   "release_s": 81.332,
+   "item_id": "tote0009",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0010",
+   "kind": "store",
+   "release_s": 83.738,
+   "item_id": "tote0010",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0011",
+   "kind": "store",
+   "release_s": 85.056,
+   "item_id": "tote0011",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0012",
+   "kind": "retrieve",
+   "release_s": 88.518,
+   "item_id": "tote0012",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0013",
+   "kind": "store",
+   "release_s": 92.213,
+   "item_id": "tote0013",
+   "source": "rcv2",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0014",
+   "kind": "store",
+   "release_s": 101.322,
+   "item_id": "tote0014",
+   "source": "rcv2",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0015",
+   "kind": "retrieve",
+   "release_s": 101.454,
+   "item_id": "tote0015",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0016",
+   "kind": "retrieve",
+   "release_s": 107.061,
+   "item_id": "tote0016",
+   "source": "sto1",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0017",
+   "kind": "retrieve",
+   "release_s": 123.482,
+   "item_id": "tote0017",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0018",
+   "kind": "store",
+   "release_s": 131.506,
+   "item_id": "tote0018",
+   "source": "rcv1",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0019",
+   "kind": "retrieve",
+   "release_s": 134.348,
+   "item_id": "tote0019",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0020",
+   "kind": "store",
+   "release_s": 137.731,
+   "item_id": "tote0020",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0021",
+   "kind": "retrieve",
+   "release_s": 147.013,
+   "item_id": "tote0021",
+   "source": "sto1",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0022",
+   "kind": "store",
+   "release_s": 152.277,
+   "item_id": "tote0022",
+   "source": "rcv2",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0023",
+   "kind": "retrieve",
+   "release_s": 157.399,
+   "item_id": "tote0023",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0024",
+   "kind": "store",
+   "release_s": 160.769,
+   "item_id": "tote0024",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0025",
+   "kind": "store",
+   "release_s": 169.209,
+   "item_id": "tote0025",
+   "source": "rcv2",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0026",
+   "kind": "retrieve",
+   "release_s": 174.453,
+   "item_id": "tote0026",
+   "source": "sto1",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0027",
+   "kind": "store",
+   "release_s": 194.891,
+   "item_id": "tote0027",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0028",
+   "kind": "retrieve",
+   "release_s": 202.147,
+   "item_id": "tote0028",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0029",
+   "kind": "retrieve",
+   "release_s": 203.844,
+   "item_id": "tote0029",
+   "source": "sto1",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0030",
+   "kind": "retrieve",
+   "release_s": 210.143,
+   "item_id": "tote0030",
+   "source": "sto3",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0031",
+   "kind": "store",
+   "release_s": 210.436,
+   "item_id": "tote0031",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0032",
+   "kind": "retrieve",
+   "release_s": 216.099,
+   "item_id": "tote0032",
+   "source": "sto2",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0033",
+   "kind": "store",
+   "release_s": 236.635,
+   "item_id": "tote0033",
+   "source": "rcv2",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0034",
+   "kind": "retrieve",
+   "release_s": 238.423,
+   "item_id": "tote0034",
+   "source": "sto4",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0035",
+   "kind": "retrieve",
+   "release_s": 240.171,
+   "item_id": "tote0035",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0036",
+   "kind": "retrieve",
+   "release_s": 243.392,
+   "item_id": "tote0036",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0037",
+   "kind": "store",
+   "release_s": 248.014,
+   "item_id": "tote0037",
+   "source": "rcv2",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0038",
+   "kind": "retrieve",
+   "release_s": 250.283,
+   "item_id": "tote0038",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0039",
+   "kind": "store",
+   "release_s": 255.431,
+   "item_id": "tote0039",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0040",
+   "kind": "retrieve",
+   "release_s": 256.501,
+   "item_id": "tote0040",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0041",
+   "kind": "retrieve",
+   "release_s": 261.686,
+   "item_id": "tote0041",
+   "source": "sto2",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0042",
+   "kind": "retrieve",
+   "release_s": 264.405,
+   "item_id": "tote0042",
+   "source": "sto4",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0043",
+   "kind": "retrieve",
+   "release_s": 278.165,
+   "item_id": "tote0043",
+   "source": "sto4",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0044",
+   "kind": "store",
+   "release_s": 278.388,
+   "item_id": "tote0044",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0045",
+   "kind": "store",
+   "release_s": 308.652,
+   "item_id": "tote0045",
+   "source": "rcv2",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0046",
+   "kind": "retrieve",
+   "release_s": 309.026,
+   "item_id": "tote0046",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0047",
+   "kind": "retrieve",
+   "release_s": 317.19,
+   "item_id": "tote0047",
+   "source": "sto1",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0048",
+   "kind": "retrieve",
+   "release_s": 334.328,
+   "item_id": "tote0048",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0049",
+   "kind": "retrieve",
+   "release_s": 338.204,
+   "item_id": "tote0049",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0050",
+   "kind": "store",
+   "release_s": 343.328,
+   "item_id": "tote0050",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0051",
+   "kind": "store",
+   "release_s": 346.63,
+   "item_id": "tote0051",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0052",
+   "kind": "retrieve",
+   "release_s": 355.052,
+   "item_id": "tote0052",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0053",
+   "kind": "store",
+   "release_s": 380.043,
+   "item_id": "tote0053",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0054",
+   "kind": "store",
+   "release_s": 380.6,
+   "item_id": "tote0054",
+   "source": "rcv1",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0055",
+   "kind": "store",
+   "release_s": 382.767,
+   "item_id": "tote0055",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0056",
+   "kind": "store",
+   "release_s": 392.539,
+   "item_id": "tote0056",
+   "source": "rcv1",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0057",
+   "kind": "retrieve",
+   "release_s": 418.71,
+   "item_id": "tote0057",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0058",
+   "kind": "store",
+   "release_s": 429.116,
+   "item_id": "tote0058",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0059",
+   "kind": "store",
+   "release_s": 429.303,
+   "item_id": "tote0059",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0060",
+   "kind": "retrieve",
+   "release_s": 434.344,
+   "item_id": "tote0060",
+   "source": "sto4",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0061",
+   "kind": "retrieve",
+   "release_s": 436.387,
+   "item_id": "tote0061",
+   "source": "sto2",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0062",
+   "kind": "retrieve",
+   "release_s": 511.402,
+   "item_id": "tote0062",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0063",
+   "kind": "store",
+   "release_s": 514.274,
+   "item_id": "tote0063",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0064",
+   "kind": "store",
+   "release_s": 515.712,
+   "item_id": "tote0064",
+   "source": "rcv2",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0065",
+   "kind": "store",
+   "release_s": 526.325,
+   "item_id": "tote0065",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0066",
+   "kind": "store",
+   "release_s": 533.593,
+   "item_id": "tote0066",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0067",
+   "kind": "retrieve",
+   "release_s": 539.611,
+   "item_id": "tote0067",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0068",
+   "kind": "retrieve",
+   "release_s": 557.529,
+   "item_id": "tote0068",
+   "source": "sto4",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0069",
+   "kind": "store",
+   "release_s": 561.237,
+   "item_id": "tote0069",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0070",
+   "kind": "store",
+   "release_s": 561.876,
+   "item_id": "tote0070",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0071",
+   "kind": "retrieve",
+   "release_s": 572.181,
+   "item_id": "tote0071",
+   "source": "sto3",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0072",
+   "kind": "retrieve",
+   "release_s": 611.6,
+   "item_id": "tote0072",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0073",
+   "kind": "retrieve",
+   "release_s": 637.405,
+   "item_id": "tote0073",
+   "source": "sto3",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0074",
+   "kind": "retrieve",
+   "release_s": 639.578,
+   "item_id": "tote0074",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0075",
+   "kind": "store",
+   "release_s": 640.274,
+   "item_id": "tote0075",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0076",
+   "kind": "retrieve",
+   "release_s": 641.392,
+   "item_id": "tote0076",
+   "source": "sto2",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0077",
+   "kind": "store",
+   "release_s": 647.639,
+   "item_id": "tote0077",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0078",
+   "kind": "retrieve",
+   "release_s": 648.165,
+   "item_id": "tote0078",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0079",
+   "kind": "retrieve",
+   "release_s": 649.372,
+   "item_id": "tote0079",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0080",
+   "kind": "store",
+   "release_s": 650.475,
+   "item_id": "tote0080",
+   "source": "rcv1",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0081",
+   "kind": "retrieve",
+   "release_s": 661.013,
+   "item_id": "tote0081",
+   "source": "sto3",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0082",
+   "kind": "store",
+   "release_s": 663.76,
+   "item_id": "tote0082",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0083",
+   "kind": "retrieve",
+   "release_s": 666.23,
+   "item_id": "tote0083",
+   "source": "sto3",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0084",
+   "kind": "store",
+   "release_s": 674.278,
+   "item_id": "tote0084",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0085",
+   "kind": "store",
+   "release_s": 678.341,
+   "item_id": "tote0085",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0086",
+   "kind": "store",
+   "release_s": 682.143,
+   "item_id": "tote0086",
+   "source": "rcv2",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0087",
+   "kind": "store",
+   "release_s": 686.921,
+   "item_id": "tote0087",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0088",
+   "kind": "retrieve",
+   "release_s": 698.651,
+   "item_id": "tote0088",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0089",
+   "kind": "retrieve",
+   "release_s": 699.383,
+   "item_id": "tote0089",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0090",
+   "kind": "store",
+   "release_s": 707.475,
+   "item_id": "tote0090",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0091",
+   "kind": "retrieve",
+   "release_s": 710.145,
+   "item_id": "tote0091",
+   "source": "sto1",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0092",
+   "kind": "store",
+   "release_s": 711.097,
+   "item_id": "tote0092",
+   "source": "rcv1",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0093",
+   "kind": "store",
+   "release_s": 712.381,
+   "item_id": "tote0093",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0094",
+   "kind": "retrieve",
+   "release_s": 719.965,
+   "item_id": "tote0094",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0095",
+   "kind": "store",
+   "release_s": 739.949,
+   "item_id": "tote0095",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0096",
+   "kind": "store",
+   "release_s": 742.354,
+   "item_id": "tote0096",
+   "source": "rcv2",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0097",
+   "kind": "store",
+   "release_s": 753.596,
+   "item_id": "tote0097",
+   "source": "rcv2",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0098",
+   "kind": "store",
+   "release_s": 758.995,
+   "item_id": "tote0098",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0099",
+   "kind": "retrieve",
+   "release_s": 759.821,
+   "item_id": "tote0099",
+   "source": "sto1",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0100",
+   "kind": "store",
+   "release_s": 778.331,
+   "item_id": "tote0100",
+   "source": "rcv1",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0101",
+   "kind": "store",
+   "release_s": 784.565,
+   "item_id": "tote0101",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0102",
+   "kind": "retrieve",
+   "release_s": 796.432,
+   "item_id": "tote0102",
+   "source": "sto4",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0103",
+   "kind": "retrieve",
+   "release_s": 798.085,
+   "item_id": "tote0103",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0104",
+   "kind": "retrieve",
+   "release_s": 820.475,
+   "item_id": "tote0104",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0105",
+   "kind": "store",
+   "release_s": 821.353,
+   "item_id": "tote0105",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0106",
+   "kind": "retrieve",
+   "release_s": 845.196,
+   "item_id": "tote0106",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0107",
+   "kind": "retrieve",
+   "release_s": 850.842,
+   "item_id": "tote0107",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0108",
+   "kind": "store",
+   "release_s": 859.467,
+   "item_id": "tote0108",
+   "source": "rcv2",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0109",
+   "kind": "retrieve",
+   "release_s": 863.893,
+   "item_id": "tote0109",
+   "source": "sto1",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0110",
+   "kind": "retrieve",
+   "release_s": 867.674,
+   "item_id": "tote0110",
+   "source": "sto3",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0111",
+   "kind": "store",
+   "release_s": 872.952,
+   "item_id": "tote0111",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0112",
+   "kind": "retrieve",
+   "release_s": 880.748,
+   "item_id": "tote0112",
+   "source": "sto2",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0113",
+   "kind": "store",
+   "release_s": 886.608,
+   "item_id": "tote0113",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0114",
+   "kind": "store",
+   "release_s": 889.338,
+   "item_id": "tote0114",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0115",
+   "kind": "retrieve",
+   "release_s": 890.705,
+   "item_id": "tote0115",
+   "source": "sto1",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0116",
+   "kind": "retrieve",
+   "release_s": 891.101,
+   "item_id": "tote0116",
+   "source": "sto3",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0117",
+   "kind": "retrieve",
+   "release_s": 894.559,
+   "item_id": "tote0117",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0118",
+   "kind": "retrieve",
+   "release_s": 899.882,
+   "item_id": "tote0118",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0119",
+   "kind": "retrieve",
+   "release_s": 903.803,
+   "item_id": "tote0119",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0120",
+   "kind": "retrieve",
+   "release_s": 920.045,
+   "item_id": "tote0120",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0121",
+   "kind": "retrieve",
+   "release_s": 931.347,
+   "item_id": "tote0121",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0122",
+   "kind": "retrieve",
+   "release_s": 937.492,
+   "item_id": "tote0122",
+   "source": "sto4",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0123",
+   "kind": "store",
+   "release_s": 939.413,
+   "item_id": "tote0123",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0124",
+   "kind": "retrieve",
+   "release_s": 941.608,
+   "item_id": "tote0124",
+   "source": "sto4",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0125",
+   "kind": "retrieve",
+   "release_s": 942.507,
+   "item_id": "tote0125",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0126",
+   "kind": "retrieve",
+   "release_s": 942.831,
+   "item_id": "tote0126",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0127",
+   "kind": "store",
+   "release_s": 945.913,
+   "item_id": "tote0127",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0128",
+   "kind": "retrieve",
+   "release_s": 949.393,
+   "item_id": "tote0128",
+   "source": "sto2",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0129",
+   "kind": "store",
+   "release_s": 958.545,
+   "item_id": "tote0129",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0130",
+   "kind": "store",
+   "release_s": 964.091,
+   "item_id": "tote0130",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0131",
+   "kind": "store",
+   "release_s": 964.473,
+   "item_id": "tote0131",
+   "source": "rcv1",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0132",
+   "kind": "retrieve",
+   "release_s": 972.666,
+   "item_id": "tote0132",
+   "source": "sto1",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0133",
+   "kind": "retrieve",
+   "release_s": 973.574,
+   "item_id": "tote0133",
+   "source": "sto4",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0134",
+   "kind": "store",
+   "release_s": 994.739,
+   "item_id": "tote0134",
+   "source": "rcv1",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0135",
+   "kind": "store",
+   "release_s": 996.466,
+   "item_id": "tote0135",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0136",
+   "kind": "store",
+   "release_s": 1000.849,
+   "item_id": "tote0136",
+   "source": "rcv1",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0137",
+   "kind": "store",
+   "release_s": 1008.181,
+   "item_id": "tote0137",
+   "source": "rcv2",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0138",
+   "kind": "store",
+   "release_s": 1020.567,
+   "item_id": "tote0138",
+   "source": "rcv2",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0139",
+   "kind": "retrieve",
+   "release_s": 1025.408,
+   "item_id": "tote0139",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0140",
+   "kind": "retrieve",
+   "release_s": 1027.631,
+   "item_id": "tote0140",
+   "source": "sto2",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0141",
+   "kind": "store",
+   "release_s": 1031.652,
+   "item_id": "tote0141",
+   "source": "rcv2",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0142",
+   "kind": "store",
+   "release_s": 1042.011,
+   "item_id": "tote0142",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0143",
+   "kind": "retrieve",
+   "release_s": 1043.543,
+   "item_id": "tote0143",
+   "source": "sto3",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0144",
+   "kind": "retrieve",
+   "release_s": 1048.415,
+   "item_id": "tote0144",
+   "source": "sto3",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0145",
+   "kind": "retrieve",
+   "release_s": 1058.255,
+   "item_id": "tote0145",
+   "source": "sto1",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0146",
+   "kind": "retrieve",
+   "release_s": 1060.391,
+   "item_id": "tote0146",
+   "source": "sto2",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0147",
+   "kind": "store",
+   "release_s": 1061.797,
+   "item_id": "tote0147",
+   "source": "rcv1",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0148",
+   "kind": "retrieve",
+   "release_s": 1075.695,
+   "item_id": "tote0148",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0149",
+   "kind": "retrieve",
+   "release_s": 1083.766,
+   "item_id": "tote0149",
+   "source": "sto4",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0150",
+   "kind": "store",
+   "release_s": 1092.939,
+   "item_id": "tote0150",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0151",
+   "kind": "store",
+   "release_s": 1099.487,
+   "item_id": "tote0151",
+   "source": "rcv1",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0152",
+   "kind": "retrieve",
+   "release_s": 1102.878,
+   "item_id": "tote0152",
+   "source": "sto4",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0153",
+   "kind": "retrieve",
+   "release_s": 1104.49,
+   "item_id": "tote0153",
+   "source": "sto3",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0154",
+   "kind": "store",
+   "release_s": 1121.94,
+   "item_id": "tote0154",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0155",
+   "kind": "retrieve",
+   "release_s": 1124.177,
+   "item_id": "tote0155",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0156",
+   "kind": "retrieve",
+   "release_s": 1133.665,
+   "item_id": "tote0156",
+   "source": "sto3",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0157",
+   "kind": "store",
+   "release_s": 1148.893,
+   "item_id": "tote0157",
+   "source": "rcv1",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0158",
+   "kind": "store",
+   "release_s": 1151.133,
+   "item_id": "tote0158",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0159",
+   "kind": "store",
+   "release_s": 1151.239,
+   "item_id": "tote0159",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0160",
+   "kind": "retrieve",
+   "release_s": 1152.878,
+   "item_id": "tote0160",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0161",
+   "kind": "store",
+   "release_s": 1159.529,
+   "item_id": "tote0161",
+   "source": "rcv1",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0162",
+   "kind": "store",
+   "release_s": 1163.401,
+   "item_id": "tote0162",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0163",
+   "kind": "retrieve",
+   "release_s": 1166.928,
+   "item_id": "tote0163",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0164",
+   "kind": "retrieve",
+   "release_s": 1177.695,
+   "item_id": "tote0164",
+   "source": "sto4",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0165",
+   "kind": "store",
+   "release_s": 1183.356,
+   "item_id": "tote0165",
+   "source": "rcv2",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0166",
+   "kind": "retrieve",
+   "release_s": 1195.469,
+   "item_id": "tote0166",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0167",
+   "kind": "retrieve",
+   "release_s": 1197.698,
+   "item_id": "tote0167",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0168",
+   "kind": "retrieve",
+   "release_s": 1198.908,
+   "item_id": "tote0168",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0169",
+   "kind": "store",
+   "release_s": 1199.559,
+   "item_id": "tote0169",
+   "source": "rcv2",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0170",
+   "kind": "store",
+   "release_s": 1207.442,
+   "item_id": "tote0170",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0171",
+   "kind": "retrieve",
+   "release_s": 1215.495,
+   "item_id": "tote0171",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0172",
+   "kind": "store",
+   "release_s": 1218.04,
+   "item_id": "tote0172",
+   "source": "rcv2",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0173",
+   "kind": "store",
+   "release_s": 1236.123,
+   "item_id": "tote0173",
+   "source": "rcv1",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0174",
+   "kind": "retrieve",
+   "release_s": 1237.237,
+   "item_id": "tote0174",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0175",
+   "kind": "retrieve",
+   "release_s": 1245.668,
+   "item_id": "tote0175",
+   "source": "sto1",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0176",
+   "kind": "retrieve",
+   "release_s": 1272.161,
+   "item_id": "tote0176",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0177",
+   "kind": "retrieve",
+   "release_s": 1273.113,
+   "item_id": "tote0177",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0178",
+   "kind": "retrieve",
+   "release_s": 1273.322,
+   "item_id": "tote0178",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0179",
+   "kind": "retrieve",
+   "release_s": 1273.571,
+   "item_id": "tote0179",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0180",
+   "kind": "retrieve",
+   "release_s": 1277.041,
+   "item_id": "tote0180",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0181",
+   "kind": "store",
+   "release_s": 1286.704,
+   "item_id": "tote0181",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0182",
+   "kind": "store",
+   "release_s": 1289.575,
+   "item_id": "tote0182",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0183",
+   "kind": "store",
+   "release_s": 1292.257,
+   "item_id": "tote0183",
+   "source": "rcv2",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0184",
+   "kind": "store",
+   "release_s": 1304.457,
+   "item_id": "tote0184",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0185",
+   "kind": "retrieve",
+   "release_s": 1313.74,
+   "item_id": "tote0185",
+   "source": "sto1",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0186",
+   "kind": "retrieve",
+   "release_s": 1320.78,
+   "item_id": "tote0186",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0187",
+   "kind": "retrieve",
+   "release_s": 1332.561,
+   "item_id": "tote0187",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0188",
+   "kind": "store",
+   "release_s": 1337.494,
+   "item_id": "tote0188",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0189",
+   "kind": "retrieve",
+   "release_s": 1337.56,
+   "item_id": "tote0189",
+   "source": "sto4",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0190",
+   "kind": "store",
+   "release_s": 1341.031,
+   "item_id": "tote0190",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0191",
+   "kind": "store",
+   "release_s": 1349.61,
+   "item_id": "tote0191",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0192",
+   "kind": "store",
+   "release_s": 1350.466,
+   "item_id": "tote0192",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0193",
+   "kind": "store",
+   "release_s": 1365.334,
+   "item_id": "tote0193",
+   "source": "rcv2",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0194",
+   "kind": "retrieve",
+   "release_s": 1368.505,
+   "item_id": "tote0194",
+   "source": "sto2",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0195",
+   "kind": "store",
+   "release_s": 1384.272,
+   "item_id": "tote0195",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0196",
+   "kind": "store",
+   "release_s": 1390.743,
+   "item_id": "tote0196",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0197",
+   "kind": "store",
+   "release_s": 1390.857,
+   "item_id": "tote0197",
+   "source": "rcv1",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0198",
+   "kind": "store",
+   "release_s": 1391.34,
+   "item_id": "tote0198",
+   "source": "rcv1",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0199",
+   "kind": "store",
+   "release_s": 1393.604,
+   "item_id": "tote0199",
+   "source": "rcv2",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0200",
+   "kind": "retrieve",
+   "release_s": 1395.177,
+   "item_id": "tote0200",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0201",
+   "kind": "store",
+   "release_s": 1405.296,
+   "item_id": "tote0201",
+   "source": "rcv1",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0202",
+   "kind": "retrieve",
+   "release_s": 1407.925,
+   "item_id": "tote0202",
+   "source": "sto3",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0203",
+   "kind": "store",
+   "release_s": 1415.095,
+   "item_id": "tote0203",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0204",
+   "kind": "store",
+   "release_s": 1429.235,
+   "item_id": "tote0204",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0205",
+   "kind": "retrieve",
+   "release_s": 1430.341,
+   "item_id": "tote0205",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0206",
+   "kind": "retrieve",
+   "release_s": 1431.819,
+   "item_id": "tote0206",
+   "source": "sto4",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0207",
+   "kind": "store",
+   "release_s": 1433.945,
+   "item_id": "tote0207",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0208",
+   "kind": "store",
+   "release_s": 1436.603,
+   "item_id": "tote0208",
+   "source": "rcv1",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0209",
+   "kind": "retrieve",
+   "release_s": 1444.116,
+   "item_id": "tote0209",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0210",
+   "kind": "store",
+   "release_s": 1450.723,
+   "item_id": "tote0210",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0211",
+   "kind": "retrieve",
+   "release_s": 1483.033,
+   "item_id": "tote0211",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0212",
+   "kind": "store",
+   "release_s": 1491.098,
+   "item_id": "tote0212",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0213",
+   "kind": "retrieve",
+   "release_s": 1492.726,
+   "item_id": "tote0213",
+   "source": "sto2",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0214",
+   "kind": "retrieve",
+   "release_s": 1500.364,
+   "item_id": "tote0214",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0215",
+   "kind": "retrieve",
+   "release_s": 1504.504,
+   "item_id": "tote0215",
+   "source": "sto1",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0216",
+   "kind": "retrieve",
+   "release_s": 1506.588,
+   "item_id": "tote0216",
+   "source": "sto2",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0217",
+   "kind": "store",
+   "release_s": 1511.35,
+   "item_id": "tote0217",
+   "source": "rcv1",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0218",
+   "kind": "retrieve",
+   "release_s": 1515.23,
+   "item_id": "tote0218",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0219",
+   "kind": "store",
+   "release_s": 1518.821,
+   "item_id": "tote0219",
+   "source": "rcv1",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0220",
+   "kind": "store",
+   "release_s": 1527.716,
+   "item_id": "tote0220",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0221",
+   "kind": "retrieve",
+   "release_s": 1554.855,
+   "item_id": "tote0221",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0222",
+   "kind": "retrieve",
+   "release_s": 1563.728,
+   "item_id": "tote0222",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0223",
+   "kind": "retrieve",
+   "release_s": 1570.553,
+   "item_id": "tote0223",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0224",
+   "kind": "store",
+   "release_s": 1573.196,
+   "item_id": "tote0224",
+   "source": "rcv1",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0225",
+   "kind": "retrieve",
+   "release_s": 1578.242,
+   "item_id": "tote0225",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0226",
+   "kind": "retrieve",
+   "release_s": 1582.606,
+   "item_id": "tote0226",
+   "source": "sto1",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0227",
+   "kind": "retrieve",
+   "release_s": 1607.799,
+   "item_id": "tote0227",
+   "source": "sto2",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0228",
+   "kind": "retrieve",
+   "release_s": 1634.457,
+   "item_id": "tote0228",
+   "source": "sto3",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0229",
+   "kind": "store",
+   "release_s": 1647.87,
+   "item_id": "tote0229",
+   "source": "rcv2",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0230",
+   "kind": "store",
+   "release_s": 1648.788,
+   "item_id": "tote0230",
+   "source": "rcv1",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0231",
+   "kind": "store",
+   "release_s": 1655.372,
+   "item_id": "tote0231",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0232",
+   "kind": "retrieve",
+   "release_s": 1665.977,
+   "item_id": "tote0232",
+   "source": "sto3",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0233",
+   "kind": "store",
+   "release_s": 1671.829,
+   "item_id": "tote0233",
+   "source": "rcv1",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0234",
+   "kind": "retrieve",
+   "release_s": 1671.987,
+   "item_id": "tote0234",
+   "source": "sto3",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0235",
+   "kind": "retrieve",
+   "release_s": 1673.735,
+   "item_id": "tote0235",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0236",
+   "kind": "store",
+   "release_s": 1676.397,
+   "item_id": "tote0236",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0237",
+   "kind": "retrieve",
+   "release_s": 1681.482,
+   "item_id": "tote0237",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0238",
+   "kind": "store",
+   "release_s": 1698.716,
+   "item_id": "tote0238",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0239",
+   "kind": "store",
+   "release_s": 1708.095,
+   "item_id": "tote0239",
+   "source": "rcv2",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0240",
+   "kind": "store",
+   "release_s": 1710.342,
+   "item_id": "tote0240",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0241",
+   "kind": "retrieve",
+   "release_s": 1718.53,
+   "item_id": "tote0241",
+   "source": "sto3",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0242",
+   "kind": "store",
+   "release_s": 1737.941,
+   "item_id": "tote0242",
+   "source": "rcv2",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0243",
+   "kind": "retrieve",
+   "release_s": 1743.758,
+   "item_id": "tote0243",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0244",
+   "kind": "retrieve",
+   "release_s": 1744.131,
+   "item_id": "tote0244",
+   "source": "sto3",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0245",
+   "kind": "retrieve",
+   "release_s": 1755.781,
+   "item_id": "tote0245",
+   "source": "sto3",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0246",
+   "kind": "retrieve",
+   "release_s": 1756.821,
+   "item_id": "tote0246",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0247",
+   "kind": "store",
+   "release_s": 1759.522,
+   "item_id": "tote0247",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0248",
+   "kind": "retrieve",
+   "release_s": 1766.073,
+   "item_id": "tote0248",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0249",
+   "kind": "store",
+   "release_s": 1776.144,
+   "item_id": "tote0249",
+   "source": "rcv1",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0250",
+   "kind": "retrieve",
+   "release_s": 1792.232,
+   "item_id": "tote0250",
+   "source": "sto2",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0251",
+   "kind": "store",
+   "release_s": 1795.153,
+   "item_id": "tote0251",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0252",
+   "kind": "retrieve",
+   "release_s": 1798.734,
+   "item_id": "tote0252",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0253",
+   "kind": "store",
+   "release_s": 1808.249,
+   "item_id": "tote0253",
+   "source": "rcv1",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0254",
+   "kind": "retrieve",
+   "release_s": 1813.286,
+   "item_id": "tote0254",
+   "source": "sto4",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0255",
+   "kind": "store",
+   "release_s": 1815.589,
+   "item_id": "tote0255",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0256",
+   "kind": "store",
+   "release_s": 1821.866,
+   "item_id": "tote0256",
+   "source": "rcv1",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0257",
+   "kind": "store",
+   "release_s": 1822.282,
+   "item_id": "tote0257",
+   "source": "rcv2",
+   "destination": "sto4",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0258",
+   "kind": "retrieve",
+   "release_s": 1823.656,
+   "item_id": "tote0258",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0259",
+   "kind": "retrieve",
+   "release_s": 1837.639,
+   "item_id": "tote0259",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0260",
+   "kind": "store",
+   "release_s": 1847.744,
+   "item_id": "tote0260",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0261",
+   "kind": "retrieve",
+   "release_s": 1855.56,
+   "item_id": "tote0261",
+   "source": "sto1",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0262",
+   "kind": "retrieve",
+   "release_s": 1860.859,
+   "item_id": "tote0262",
+   "source": "sto1",
+   "destination": "shp1",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0263",
+   "kind": "store",
+   "release_s": 1871.103,
+   "item_id": "tote0263",
+   "source": "rcv2",
+   "destination": "sto1",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0264",
+   "kind": "store",
+   "release_s": 1875.797,
+   "item_id": "tote0264",
+   "source": "rcv1",
+   "destination": "sto2",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0265",
+   "kind": "retrieve",
+   "release_s": 1880.906,
+   "item_id": "tote0265",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  },
+  {
+   "id": "t0266",
+   "kind": "store",
+   "release_s": 1892.55,
+   "item_id": "tote0266",
+   "source": "rcv1",
+   "destination": "sto3",
+   "destination_options": [
+    "sto1",
+    "sto2",
+    "sto3",
+    "sto4"
+   ]
+  },
+  {
+   "id": "t0267",
+   "kind": "retrieve",
+   "release_s": 1918.001,
+   "item_id": "tote0267",
+   "source": "sto4",
+   "destination": "shp2",
+   "destination_options": [
+    "shp1",
+    "shp2"
+   ]
+  }
+ ],
+ "faults": []
+}

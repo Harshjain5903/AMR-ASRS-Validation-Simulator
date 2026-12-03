@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+runs/
+build/
+install/
+log/
+.DS_Store
+.vscode/
+.claude/

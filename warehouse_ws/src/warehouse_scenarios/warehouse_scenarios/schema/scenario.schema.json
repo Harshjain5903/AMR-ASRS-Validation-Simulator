@@ -1,0 +1,634 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AMR/ASRS validation scenario",
+  "description": "Structural contract for scenario documents. Generated from the tables in validation.py, which stays authoritative: it also rejects duplicate keys and non-finite numbers and runs the cross-reference, reachability and world-agreement passes that a JSON Schema cannot express.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "scenario_id": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "measurement": {
+      "type": "object",
+      "properties": {
+        "warmup_s": {
+          "type": "number"
+        },
+        "window_s": {
+          "type": "number"
+        },
+        "drain": {
+          "type": "boolean"
+        },
+        "drain_timeout_s": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "window_s"
+      ],
+      "additionalProperties": false
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "x_m": {
+            "type": "number"
+          },
+          "y_m": {
+            "type": "number"
+          },
+          "parking": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "x_m",
+          "y_m"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "directed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "a",
+          "b"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "robots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "start_node": {
+            "type": "string"
+          },
+          "tote_capacity": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "start_node"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "stations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "slots": {
+            "type": "integer"
+          },
+          "service_s": {
+            "type": "number"
+          },
+          "kind": {
+            "enum": [
+              "generic",
+              "receiving",
+              "storage",
+              "shipping"
+            ]
+          },
+          "storage_capacity": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "node",
+          "slots",
+          "service_s"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "initial_inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string"
+          },
+          "station_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "item_id",
+          "station_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "store",
+              "retrieve",
+              "move"
+            ]
+          },
+          "release_s": {
+            "type": "number"
+          },
+          "item_id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "destination_options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "deadline_s": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "release_s",
+          "item_id",
+          "source",
+          "destination"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "faults": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "edge_id": {
+                "type": "string"
+              },
+              "duration_s": {
+                "type": "number"
+              },
+              "kind": {
+                "const": "edge_block"
+              },
+              "at_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "at_s",
+              "kind",
+              "edge_id",
+              "duration_s"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "edge_id": {
+                "type": "string"
+              },
+              "duration_s": {
+                "type": "number"
+              },
+              "position": {
+                "type": "number"
+              },
+              "kind": {
+                "const": "edge_obstacle"
+              },
+              "at_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "at_s",
+              "kind",
+              "edge_id",
+              "duration_s"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "station_id": {
+                "type": "string"
+              },
+              "duration_s": {
+                "type": "number"
+              },
+              "kind": {
+                "const": "station_offline"
+              },
+              "at_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "at_s",
+              "kind",
+              "station_id",
+              "duration_s"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "robot_id": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "nav_abort"
+              },
+              "at_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "at_s",
+              "kind",
+              "robot_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "robot_id": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer"
+              },
+              "kind": {
+                "const": "nav_reject"
+              },
+              "at_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "at_s",
+              "kind",
+              "robot_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "robot_id": {
+                "type": "string"
+              },
+              "duration_s": {
+                "type": "number"
+              },
+              "kind": {
+                "const": "nav_stall"
+              },
+              "at_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "at_s",
+              "kind",
+              "robot_id",
+              "duration_s"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "robot_id": {
+                "type": "string"
+              },
+              "duration_s": {
+                "type": "number"
+              },
+              "kind": {
+                "const": "odom_dropout"
+              },
+              "at_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "at_s",
+              "kind",
+              "robot_id",
+              "duration_s"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "station_id": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "ack_lost"
+              },
+              "at_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "at_s",
+              "kind",
+              "station_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "station_id": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "ack_duplicate"
+              },
+              "at_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "at_s",
+              "kind",
+              "station_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "variant": {
+                "enum": [
+                  "wrong_station",
+                  "wrong_item",
+                  "wrong_task",
+                  "stale_generation",
+                  "wrong_phase",
+                  "wrong_slot"
+                ]
+              },
+              "station_id": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "invalid_station_update"
+              },
+              "at_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "at_s",
+              "kind",
+              "variant"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "robot_id": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "stale_nav_result"
+              },
+              "at_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "at_s",
+              "kind",
+              "robot_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "robot_id": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "prior_epoch_result"
+              },
+              "at_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "at_s",
+              "kind",
+              "robot_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string"
+              },
+              "duration_s": {
+                "type": "number"
+              },
+              "auto_resume": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "stop"
+              },
+              "at_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "at_s",
+              "kind",
+              "duration_s"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "task_cancel"
+              },
+              "at_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "at_s",
+              "kind",
+              "task_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "clock_stall"
+              },
+              "at_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "at_s",
+              "kind"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "robot_model": {
+      "type": "object",
+      "properties": {
+        "max_speed_mps": {
+          "type": "number"
+        },
+        "accel_mps2": {
+          "type": "number"
+        },
+        "decel_mps2": {
+          "type": "number"
+        },
+        "max_yaw_rate_rps": {
+          "type": "number"
+        },
+        "footprint_radius_m": {
+          "type": "number"
+        },
+        "reaction_delay_s": {
+          "type": "number"
+        },
+        "wheel_radius_m": {
+          "type": "number"
+        },
+        "track_width_m": {
+          "type": "number"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "scenario_id",
+    "seed",
+    "measurement",
+    "nodes",
+    "edges",
+    "robots",
+    "stations"
+  ],
+  "additionalProperties": false
+}

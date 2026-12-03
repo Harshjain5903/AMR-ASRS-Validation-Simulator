@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "scenario_id": "store_then_retrieve",
+  "description": "Reference Section 6 example: one tote stored then retrieved, with the direct edge blocked",
+  "seed": 17,
+  "measurement": {"warmup_s": 0, "window_s": 120, "drain": false},
+  "nodes": [
+    {"id": "in", "x_m": 0, "y_m": 0},
+    {"id": "j", "x_m": 4, "y_m": 0},
+    {"id": "rack", "x_m": 8, "y_m": 0},
+    {"id": "bay", "x_m": 4, "y_m": 3},
+    {"id": "out", "x_m": 8, "y_m": 3}
+  ],
+  "edges": [
+    {"id": "e1", "a": "in", "b": "j"},
+    {"id": "e2", "a": "j", "b": "rack"},
+    {"id": "e3", "a": "j", "b": "bay"},
+    {"id": "e4", "a": "bay", "b": "out"},
+    {"id": "e5", "a": "out", "b": "rack"}
+  ],
+  "robots": [{"id": "r1", "start_node": "in", "tote_capacity": 1}],
+  "stations": [
+    {"id": "receiving", "node": "in", "slots": 1, "service_s": 2},
+    {"id": "storage", "node": "rack", "slots": 1, "service_s": 4},
+    {"id": "shipping", "node": "out", "slots": 1, "service_s": 3}
+  ],
+  "initial_inventory": [{"item_id": "t17", "station_id": "receiving"}],
+  "tasks": [
+    {"id": "t1", "kind": "store", "release_s": 0, "item_id": "t17",
+     "source": "receiving", "destination": "storage"},
+    {"id": "t2", "kind": "retrieve", "release_s": 40, "item_id": "t17",
+     "source": "storage", "destination": "shipping", "depends_on": ["t1"]}
+  ],
+  "faults": [{"at_s": 6, "kind": "edge_block", "edge_id": "e2", "duration_s": 18}]
+}
