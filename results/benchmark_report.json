@@ -1,0 +1,1098 @@
+{
+  "retry_only": {
+    "baseline_policy": "baseline",
+    "combined": {
+      "absolute_change_per_sim_hour": 0.167,
+      "baseline_completion_fraction": 0.592,
+      "baseline_deadlocks": 5445,
+      "baseline_failures": 90,
+      "baseline_max_open_task_age_s": 1738.7,
+      "baseline_mean_median_cycle_s": 397.753,
+      "baseline_mean_p95_cycle_s": 697.615,
+      "baseline_rate_per_sim_hour": 146.0,
+      "baseline_unfinished": 9858,
+      "bootstrap": {
+        "method": "paired, resampling seed pairs",
+        "resamples": 2000,
+        "rng_seed": 0
+      },
+      "ci95_absolute_per_sim_hour": [
+        -0.77,
+        1.38
+      ],
+      "ci95_relative_pct": [
+        -0.52,
+        0.96
+      ],
+      "headline": "ratio_of_pooled_rates",
+      "mean_per_pair_pct": 0.19,
+      "pairs": 120,
+      "pairs_improved": 8,
+      "pairs_worse": 10,
+      "relative_improvement_pct": 0.11,
+      "variant_completion_fraction": 0.592,
+      "variant_deadlocks": 5429,
+      "variant_failures": 4,
+      "variant_max_open_task_age_s": 1738.7,
+      "variant_mean_median_cycle_s": 398.875,
+      "variant_mean_p95_cycle_s": 700.634,
+      "variant_rate_per_sim_hour": 146.167,
+      "variant_unfinished": 9849
+    },
+    "combined_note": "equal weight per run across the listed scenarios",
+    "per_scenario": {
+      "bench_blocked": {
+        "absolute_change_per_sim_hour": -0.3,
+        "baseline_completion_fraction": 0.375,
+        "baseline_deadlocks": 1224,
+        "baseline_failures": 2,
+        "baseline_max_open_task_age_s": 1738.7,
+        "baseline_mean_median_cycle_s": 609.543,
+        "baseline_mean_p95_cycle_s": 1053.584,
+        "baseline_rate_per_sim_hour": 177.6,
+        "baseline_unfinished": 2699,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          -0.9,
+          0.0
+        ],
+        "ci95_relative_pct": [
+          -0.52,
+          0.0
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": -0.19,
+        "pairs": 20,
+        "pairs_improved": 0,
+        "pairs_worse": 1,
+        "relative_improvement_pct": -0.17,
+        "variant_completion_fraction": 0.374,
+        "variant_deadlocks": 1226,
+        "variant_failures": 4,
+        "variant_max_open_task_age_s": 1738.7,
+        "variant_mean_median_cycle_s": 609.32,
+        "variant_mean_p95_cycle_s": 1053.147,
+        "variant_rate_per_sim_hour": 177.3,
+        "variant_unfinished": 2702
+      },
+      "bench_burst": {
+        "absolute_change_per_sim_hour": 0.0,
+        "baseline_completion_fraction": 0.501,
+        "baseline_deadlocks": 1112,
+        "baseline_failures": 0,
+        "baseline_max_open_task_age_s": 1002.0,
+        "baseline_mean_median_cycle_s": 468.163,
+        "baseline_mean_p95_cycle_s": 850.175,
+        "baseline_rate_per_sim_hour": 170.4,
+        "baseline_unfinished": 1677,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          0.0,
+          0.0
+        ],
+        "ci95_relative_pct": [
+          0.0,
+          0.0
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 0.0,
+        "pairs": 20,
+        "pairs_improved": 0,
+        "pairs_worse": 0,
+        "relative_improvement_pct": 0.0,
+        "variant_completion_fraction": 0.501,
+        "variant_deadlocks": 1112,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 1002.0,
+        "variant_mean_median_cycle_s": 468.163,
+        "variant_mean_p95_cycle_s": 850.175,
+        "variant_rate_per_sim_hour": 170.4,
+        "variant_unfinished": 1677
+      },
+      "bench_low": {
+        "absolute_change_per_sim_hour": 0.0,
+        "baseline_completion_fraction": 0.967,
+        "baseline_deadlocks": 211,
+        "baseline_failures": 0,
+        "baseline_max_open_task_age_s": 63.2,
+        "baseline_mean_median_cycle_s": 57.04,
+        "baseline_mean_p95_cycle_s": 88.835,
+        "baseline_rate_per_sim_hour": 57.2,
+        "baseline_unfinished": 20,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          0.0,
+          0.0
+        ],
+        "ci95_relative_pct": [
+          0.0,
+          0.0
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 0.0,
+        "pairs": 20,
+        "pairs_improved": 0,
+        "pairs_worse": 0,
+        "relative_improvement_pct": 0.0,
+        "variant_completion_fraction": 0.967,
+        "variant_deadlocks": 211,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 63.2,
+        "variant_mean_median_cycle_s": 57.04,
+        "variant_mean_p95_cycle_s": 88.835,
+        "variant_rate_per_sim_hour": 57.2,
+        "variant_unfinished": 20
+      },
+      "bench_nominal": {
+        "absolute_change_per_sim_hour": 0.0,
+        "baseline_completion_fraction": 0.965,
+        "baseline_deadlocks": 523,
+        "baseline_failures": 0,
+        "baseline_max_open_task_age_s": 122.9,
+        "baseline_mean_median_cycle_s": 67.097,
+        "baseline_mean_p95_cycle_s": 124.101,
+        "baseline_rate_per_sim_hour": 117.9,
+        "baseline_unfinished": 42,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          0.0,
+          0.0
+        ],
+        "ci95_relative_pct": [
+          0.0,
+          0.0
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 0.0,
+        "pairs": 20,
+        "pairs_improved": 0,
+        "pairs_worse": 0,
+        "relative_improvement_pct": 0.0,
+        "variant_completion_fraction": 0.965,
+        "variant_deadlocks": 523,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 122.9,
+        "variant_mean_median_cycle_s": 67.097,
+        "variant_mean_p95_cycle_s": 124.101,
+        "variant_rate_per_sim_hour": 117.9,
+        "variant_unfinished": 42
+      },
+      "bench_retry": {
+        "absolute_change_per_sim_hour": 1.3,
+        "baseline_completion_fraction": 0.36,
+        "baseline_deadlocks": 1212,
+        "baseline_failures": 88,
+        "baseline_max_open_task_age_s": 1419.5,
+        "baseline_mean_median_cycle_s": 592.652,
+        "baseline_mean_p95_cycle_s": 1038.679,
+        "baseline_rate_per_sim_hour": 171.3,
+        "baseline_unfinished": 2761,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          -4.4,
+          8.6
+        ],
+        "ci95_relative_pct": [
+          -2.54,
+          5.18
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 1.34,
+        "pairs": 20,
+        "pairs_improved": 8,
+        "pairs_worse": 9,
+        "relative_improvement_pct": 0.76,
+        "variant_completion_fraction": 0.363,
+        "variant_deadlocks": 1194,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 1268.4,
+        "variant_mean_median_cycle_s": 599.607,
+        "variant_mean_p95_cycle_s": 1057.229,
+        "variant_rate_per_sim_hour": 172.6,
+        "variant_unfinished": 2749
+      },
+      "bench_saturated": {
+        "absolute_change_per_sim_hour": 0.0,
+        "baseline_completion_fraction": 0.384,
+        "baseline_deadlocks": 1163,
+        "baseline_failures": 0,
+        "baseline_max_open_task_age_s": 1237.2,
+        "baseline_mean_median_cycle_s": 592.025,
+        "baseline_mean_p95_cycle_s": 1030.314,
+        "baseline_rate_per_sim_hour": 181.6,
+        "baseline_unfinished": 2659,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          0.0,
+          0.0
+        ],
+        "ci95_relative_pct": [
+          0.0,
+          0.0
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 0.0,
+        "pairs": 20,
+        "pairs_improved": 0,
+        "pairs_worse": 0,
+        "relative_improvement_pct": 0.0,
+        "variant_completion_fraction": 0.384,
+        "variant_deadlocks": 1163,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 1237.2,
+        "variant_mean_median_cycle_s": 592.025,
+        "variant_mean_p95_cycle_s": 1030.314,
+        "variant_rate_per_sim_hour": 181.6,
+        "variant_unfinished": 2659
+      }
+    },
+    "rejected_pairs": [],
+    "variant_policy": "retry_only"
+  },
+  "route_only": {
+    "baseline_policy": "baseline",
+    "combined": {
+      "absolute_change_per_sim_hour": 12.783,
+      "baseline_completion_fraction": 0.592,
+      "baseline_deadlocks": 5445,
+      "baseline_failures": 90,
+      "baseline_max_open_task_age_s": 1738.7,
+      "baseline_mean_median_cycle_s": 397.753,
+      "baseline_mean_p95_cycle_s": 697.615,
+      "baseline_rate_per_sim_hour": 146.0,
+      "baseline_unfinished": 9858,
+      "bootstrap": {
+        "method": "paired, resampling seed pairs",
+        "resamples": 2000,
+        "rng_seed": 0
+      },
+      "ci95_absolute_per_sim_hour": [
+        9.5,
+        15.65
+      ],
+      "ci95_relative_pct": [
+        6.64,
+        10.53
+      ],
+      "headline": "ratio_of_pooled_rates",
+      "mean_per_pair_pct": 7.56,
+      "pairs": 120,
+      "pairs_improved": 84,
+      "pairs_worse": 7,
+      "relative_improvement_pct": 8.76,
+      "variant_completion_fraction": 0.623,
+      "variant_deadlocks": 2933,
+      "variant_failures": 0,
+      "variant_max_open_task_age_s": 1583.0,
+      "variant_mean_median_cycle_s": 362.402,
+      "variant_mean_p95_cycle_s": 632.2,
+      "variant_rate_per_sim_hour": 158.783,
+      "variant_unfinished": 9083
+    },
+    "combined_note": "equal weight per run across the listed scenarios",
+    "per_scenario": {
+      "bench_blocked": {
+        "absolute_change_per_sim_hour": 12.5,
+        "baseline_completion_fraction": 0.375,
+        "baseline_deadlocks": 1224,
+        "baseline_failures": 2,
+        "baseline_max_open_task_age_s": 1738.7,
+        "baseline_mean_median_cycle_s": 609.543,
+        "baseline_mean_p95_cycle_s": 1053.584,
+        "baseline_rate_per_sim_hour": 177.6,
+        "baseline_unfinished": 2699,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          -1.9,
+          21.5
+        ],
+        "ci95_relative_pct": [
+          -1.06,
+          12.36
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 7.2,
+        "pairs": 20,
+        "pairs_improved": 19,
+        "pairs_worse": 1,
+        "relative_improvement_pct": 7.04,
+        "variant_completion_fraction": 0.401,
+        "variant_deadlocks": 669,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 1583.0,
+        "variant_mean_median_cycle_s": 536.535,
+        "variant_mean_p95_cycle_s": 949.434,
+        "variant_rate_per_sim_hour": 190.1,
+        "variant_unfinished": 2571
+      },
+      "bench_burst": {
+        "absolute_change_per_sim_hour": 19.5,
+        "baseline_completion_fraction": 0.501,
+        "baseline_deadlocks": 1112,
+        "baseline_failures": 0,
+        "baseline_max_open_task_age_s": 1002.0,
+        "baseline_mean_median_cycle_s": 468.163,
+        "baseline_mean_p95_cycle_s": 850.175,
+        "baseline_rate_per_sim_hour": 170.4,
+        "baseline_unfinished": 1677,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          16.1,
+          23.1
+        ],
+        "ci95_relative_pct": [
+          9.31,
+          13.81
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 11.68,
+        "pairs": 20,
+        "pairs_improved": 20,
+        "pairs_worse": 0,
+        "relative_improvement_pct": 11.44,
+        "variant_completion_fraction": 0.56,
+        "variant_deadlocks": 576,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 990.4,
+        "variant_mean_median_cycle_s": 432.118,
+        "variant_mean_p95_cycle_s": 734.861,
+        "variant_rate_per_sim_hour": 189.9,
+        "variant_unfinished": 1481
+      },
+      "bench_low": {
+        "absolute_change_per_sim_hour": 0.1,
+        "baseline_completion_fraction": 0.967,
+        "baseline_deadlocks": 211,
+        "baseline_failures": 0,
+        "baseline_max_open_task_age_s": 63.2,
+        "baseline_mean_median_cycle_s": 57.04,
+        "baseline_mean_p95_cycle_s": 88.835,
+        "baseline_rate_per_sim_hour": 57.2,
+        "baseline_unfinished": 20,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          0.0,
+          0.3
+        ],
+        "ci95_relative_pct": [
+          0.0,
+          0.56
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 0.23,
+        "pairs": 20,
+        "pairs_improved": 1,
+        "pairs_worse": 0,
+        "relative_improvement_pct": 0.17,
+        "variant_completion_fraction": 0.967,
+        "variant_deadlocks": 164,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 63.2,
+        "variant_mean_median_cycle_s": 57.28,
+        "variant_mean_p95_cycle_s": 83.572,
+        "variant_rate_per_sim_hour": 57.3,
+        "variant_unfinished": 20
+      },
+      "bench_nominal": {
+        "absolute_change_per_sim_hour": -0.3,
+        "baseline_completion_fraction": 0.965,
+        "baseline_deadlocks": 523,
+        "baseline_failures": 0,
+        "baseline_max_open_task_age_s": 122.9,
+        "baseline_mean_median_cycle_s": 67.097,
+        "baseline_mean_p95_cycle_s": 124.101,
+        "baseline_rate_per_sim_hour": 117.9,
+        "baseline_unfinished": 42,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          -1.1,
+          0.5
+        ],
+        "ci95_relative_pct": [
+          -0.98,
+          0.42
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": -0.28,
+        "pairs": 20,
+        "pairs_improved": 4,
+        "pairs_worse": 6,
+        "relative_improvement_pct": -0.25,
+        "variant_completion_fraction": 0.963,
+        "variant_deadlocks": 299,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 101.5,
+        "variant_mean_median_cycle_s": 64.403,
+        "variant_mean_p95_cycle_s": 103.184,
+        "variant_rate_per_sim_hour": 117.6,
+        "variant_unfinished": 44
+      },
+      "bench_retry": {
+        "absolute_change_per_sim_hour": 23.8,
+        "baseline_completion_fraction": 0.36,
+        "baseline_deadlocks": 1212,
+        "baseline_failures": 88,
+        "baseline_max_open_task_age_s": 1419.5,
+        "baseline_mean_median_cycle_s": 592.652,
+        "baseline_mean_p95_cycle_s": 1038.679,
+        "baseline_rate_per_sim_hour": 171.3,
+        "baseline_unfinished": 2761,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          17.7,
+          31.4
+        ],
+        "ci95_relative_pct": [
+          10.07,
+          18.89
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 14.72,
+        "pairs": 20,
+        "pairs_improved": 20,
+        "pairs_worse": 0,
+        "relative_improvement_pct": 13.89,
+        "variant_completion_fraction": 0.416,
+        "variant_deadlocks": 597,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 1173.1,
+        "variant_mean_median_cycle_s": 550.098,
+        "variant_mean_p95_cycle_s": 975.478,
+        "variant_rate_per_sim_hour": 195.1,
+        "variant_unfinished": 2522
+      },
+      "bench_saturated": {
+        "absolute_change_per_sim_hour": 21.1,
+        "baseline_completion_fraction": 0.384,
+        "baseline_deadlocks": 1163,
+        "baseline_failures": 0,
+        "baseline_max_open_task_age_s": 1237.2,
+        "baseline_mean_median_cycle_s": 592.025,
+        "baseline_mean_p95_cycle_s": 1030.314,
+        "baseline_rate_per_sim_hour": 181.6,
+        "baseline_unfinished": 2659,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          18.2,
+          24.1
+        ],
+        "ci95_relative_pct": [
+          9.83,
+          13.54
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 11.82,
+        "pairs": 20,
+        "pairs_improved": 20,
+        "pairs_worse": 0,
+        "relative_improvement_pct": 11.62,
+        "variant_completion_fraction": 0.434,
+        "variant_deadlocks": 628,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 1137.0,
+        "variant_mean_median_cycle_s": 533.977,
+        "variant_mean_p95_cycle_s": 946.674,
+        "variant_rate_per_sim_hour": 202.7,
+        "variant_unfinished": 2445
+      }
+    },
+    "rejected_pairs": [],
+    "variant_policy": "route_only"
+  },
+  "station_only": {
+    "baseline_policy": "baseline",
+    "combined": {
+      "absolute_change_per_sim_hour": 19.483,
+      "baseline_completion_fraction": 0.592,
+      "baseline_deadlocks": 5445,
+      "baseline_failures": 90,
+      "baseline_max_open_task_age_s": 1738.7,
+      "baseline_mean_median_cycle_s": 397.753,
+      "baseline_mean_p95_cycle_s": 697.615,
+      "baseline_rate_per_sim_hour": 146.0,
+      "baseline_unfinished": 9858,
+      "bootstrap": {
+        "method": "paired, resampling seed pairs",
+        "resamples": 2000,
+        "rng_seed": 0
+      },
+      "ci95_absolute_per_sim_hour": [
+        15.5,
+        23.73
+      ],
+      "ci95_relative_pct": [
+        10.85,
+        15.93
+      ],
+      "headline": "ratio_of_pooled_rates",
+      "mean_per_pair_pct": 11.51,
+      "pairs": 120,
+      "pairs_improved": 84,
+      "pairs_worse": 15,
+      "relative_improvement_pct": 13.34,
+      "variant_completion_fraction": 0.641,
+      "variant_deadlocks": 6031,
+      "variant_failures": 0,
+      "variant_max_open_task_age_s": 1483.6,
+      "variant_mean_median_cycle_s": 330.222,
+      "variant_mean_p95_cycle_s": 604.378,
+      "variant_rate_per_sim_hour": 165.483,
+      "variant_unfinished": 8670
+    },
+    "combined_note": "equal weight per run across the listed scenarios",
+    "per_scenario": {
+      "bench_blocked": {
+        "absolute_change_per_sim_hour": 27.7,
+        "baseline_completion_fraction": 0.375,
+        "baseline_deadlocks": 1224,
+        "baseline_failures": 2,
+        "baseline_max_open_task_age_s": 1738.7,
+        "baseline_mean_median_cycle_s": 609.543,
+        "baseline_mean_p95_cycle_s": 1053.584,
+        "baseline_rate_per_sim_hour": 177.6,
+        "baseline_unfinished": 2699,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          17.0,
+          38.5
+        ],
+        "ci95_relative_pct": [
+          9.47,
+          21.85
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 16.03,
+        "pairs": 20,
+        "pairs_improved": 17,
+        "pairs_worse": 3,
+        "relative_improvement_pct": 15.6,
+        "variant_completion_fraction": 0.439,
+        "variant_deadlocks": 1385,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 1414.2,
+        "variant_mean_median_cycle_s": 497.493,
+        "variant_mean_p95_cycle_s": 929.738,
+        "variant_rate_per_sim_hour": 205.3,
+        "variant_unfinished": 2417
+      },
+      "bench_burst": {
+        "absolute_change_per_sim_hour": 21.9,
+        "baseline_completion_fraction": 0.501,
+        "baseline_deadlocks": 1112,
+        "baseline_failures": 0,
+        "baseline_max_open_task_age_s": 1002.0,
+        "baseline_mean_median_cycle_s": 468.163,
+        "baseline_mean_p95_cycle_s": 850.175,
+        "baseline_rate_per_sim_hour": 170.4,
+        "baseline_unfinished": 1677,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          14.3,
+          29.0
+        ],
+        "ci95_relative_pct": [
+          8.28,
+          17.28
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 13.2,
+        "pairs": 20,
+        "pairs_improved": 18,
+        "pairs_worse": 1,
+        "relative_improvement_pct": 12.85,
+        "variant_completion_fraction": 0.568,
+        "variant_deadlocks": 1308,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 1022.2,
+        "variant_mean_median_cycle_s": 409.515,
+        "variant_mean_p95_cycle_s": 725.666,
+        "variant_rate_per_sim_hour": 192.3,
+        "variant_unfinished": 1455
+      },
+      "bench_low": {
+        "absolute_change_per_sim_hour": 0.2,
+        "baseline_completion_fraction": 0.967,
+        "baseline_deadlocks": 211,
+        "baseline_failures": 0,
+        "baseline_max_open_task_age_s": 63.2,
+        "baseline_mean_median_cycle_s": 57.04,
+        "baseline_mean_p95_cycle_s": 88.835,
+        "baseline_rate_per_sim_hour": 57.2,
+        "baseline_unfinished": 20,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          -0.4,
+          0.7
+        ],
+        "ci95_relative_pct": [
+          -0.7,
+          1.28
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 0.33,
+        "pairs": 20,
+        "pairs_improved": 5,
+        "pairs_worse": 3,
+        "relative_improvement_pct": 0.35,
+        "variant_completion_fraction": 0.973,
+        "variant_deadlocks": 197,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 72.0,
+        "variant_mean_median_cycle_s": 47.045,
+        "variant_mean_p95_cycle_s": 73.649,
+        "variant_rate_per_sim_hour": 57.4,
+        "variant_unfinished": 16
+      },
+      "bench_nominal": {
+        "absolute_change_per_sim_hour": -0.1,
+        "baseline_completion_fraction": 0.965,
+        "baseline_deadlocks": 523,
+        "baseline_failures": 0,
+        "baseline_max_open_task_age_s": 122.9,
+        "baseline_mean_median_cycle_s": 67.097,
+        "baseline_mean_p95_cycle_s": 124.101,
+        "baseline_rate_per_sim_hour": 117.9,
+        "baseline_unfinished": 42,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          -1.1,
+          0.7
+        ],
+        "ci95_relative_pct": [
+          -0.9,
+          0.61
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": -0.05,
+        "pairs": 20,
+        "pairs_improved": 7,
+        "pairs_worse": 6,
+        "relative_improvement_pct": -0.08,
+        "variant_completion_fraction": 0.967,
+        "variant_deadlocks": 510,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 330.6,
+        "variant_mean_median_cycle_s": 55.065,
+        "variant_mean_p95_cycle_s": 106.353,
+        "variant_rate_per_sim_hour": 117.8,
+        "variant_unfinished": 40
+      },
+      "bench_retry": {
+        "absolute_change_per_sim_hour": 35.4,
+        "baseline_completion_fraction": 0.36,
+        "baseline_deadlocks": 1212,
+        "baseline_failures": 88,
+        "baseline_max_open_task_age_s": 1419.5,
+        "baseline_mean_median_cycle_s": 592.652,
+        "baseline_mean_p95_cycle_s": 1038.679,
+        "baseline_rate_per_sim_hour": 171.3,
+        "baseline_unfinished": 2761,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          27.3,
+          44.8
+        ],
+        "ci95_relative_pct": [
+          15.58,
+          26.97
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 21.53,
+        "pairs": 20,
+        "pairs_improved": 20,
+        "pairs_worse": 0,
+        "relative_improvement_pct": 20.67,
+        "variant_completion_fraction": 0.442,
+        "variant_deadlocks": 1317,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 1421.7,
+        "variant_mean_median_cycle_s": 502.31,
+        "variant_mean_p95_cycle_s": 902.58,
+        "variant_rate_per_sim_hour": 206.7,
+        "variant_unfinished": 2406
+      },
+      "bench_saturated": {
+        "absolute_change_per_sim_hour": 31.8,
+        "baseline_completion_fraction": 0.384,
+        "baseline_deadlocks": 1163,
+        "baseline_failures": 0,
+        "baseline_max_open_task_age_s": 1237.2,
+        "baseline_mean_median_cycle_s": 592.025,
+        "baseline_mean_p95_cycle_s": 1030.314,
+        "baseline_rate_per_sim_hour": 181.6,
+        "baseline_unfinished": 2659,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          21.9,
+          41.6
+        ],
+        "ci95_relative_pct": [
+          11.99,
+          23.34
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 18.02,
+        "pairs": 20,
+        "pairs_improved": 17,
+        "pairs_worse": 2,
+        "relative_improvement_pct": 17.51,
+        "variant_completion_fraction": 0.459,
+        "variant_deadlocks": 1314,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 1483.6,
+        "variant_mean_median_cycle_s": 469.905,
+        "variant_mean_p95_cycle_s": 888.279,
+        "variant_rate_per_sim_hour": 213.4,
+        "variant_unfinished": 2336
+      }
+    },
+    "rejected_pairs": [],
+    "variant_policy": "station_only"
+  },
+  "variant": {
+    "baseline_policy": "baseline",
+    "combined": {
+      "absolute_change_per_sim_hour": 28.9,
+      "baseline_completion_fraction": 0.592,
+      "baseline_deadlocks": 5445,
+      "baseline_failures": 90,
+      "baseline_max_open_task_age_s": 1738.7,
+      "baseline_mean_median_cycle_s": 397.753,
+      "baseline_mean_p95_cycle_s": 697.615,
+      "baseline_rate_per_sim_hour": 146.0,
+      "baseline_unfinished": 9858,
+      "bootstrap": {
+        "method": "paired, resampling seed pairs",
+        "resamples": 2000,
+        "rng_seed": 0
+      },
+      "ci95_absolute_per_sim_hour": [
+        24.32,
+        33.67
+      ],
+      "ci95_relative_pct": [
+        17.21,
+        22.43
+      ],
+      "headline": "ratio_of_pooled_rates",
+      "mean_per_pair_pct": 16.87,
+      "pairs": 120,
+      "pairs_improved": 87,
+      "pairs_worse": 9,
+      "relative_improvement_pct": 19.79,
+      "variant_completion_fraction": 0.665,
+      "variant_deadlocks": 4428,
+      "variant_failures": 0,
+      "variant_max_open_task_age_s": 1481.4,
+      "variant_mean_median_cycle_s": 317.31,
+      "variant_mean_p95_cycle_s": 558.24,
+      "variant_rate_per_sim_hour": 174.9,
+      "variant_unfinished": 8103
+    },
+    "combined_note": "equal weight per run across the listed scenarios",
+    "per_scenario": {
+      "bench_blocked": {
+        "absolute_change_per_sim_hour": 44.5,
+        "baseline_completion_fraction": 0.375,
+        "baseline_deadlocks": 1224,
+        "baseline_failures": 2,
+        "baseline_max_open_task_age_s": 1738.7,
+        "baseline_mean_median_cycle_s": 609.543,
+        "baseline_mean_p95_cycle_s": 1053.584,
+        "baseline_rate_per_sim_hour": 177.6,
+        "baseline_unfinished": 2699,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          35.8,
+          53.2
+        ],
+        "ci95_relative_pct": [
+          19.77,
+          30.49
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 25.6,
+        "pairs": 20,
+        "pairs_improved": 20,
+        "pairs_worse": 0,
+        "relative_improvement_pct": 25.06,
+        "variant_completion_fraction": 0.48,
+        "variant_deadlocks": 1040,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 1430.4,
+        "variant_mean_median_cycle_s": 478.645,
+        "variant_mean_p95_cycle_s": 846.221,
+        "variant_rate_per_sim_hour": 222.1,
+        "variant_unfinished": 2249
+      },
+      "bench_burst": {
+        "absolute_change_per_sim_hour": 37.2,
+        "baseline_completion_fraction": 0.501,
+        "baseline_deadlocks": 1112,
+        "baseline_failures": 0,
+        "baseline_max_open_task_age_s": 1002.0,
+        "baseline_mean_median_cycle_s": 468.163,
+        "baseline_mean_p95_cycle_s": 850.175,
+        "baseline_rate_per_sim_hour": 170.4,
+        "baseline_unfinished": 1677,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          31.4,
+          42.9
+        ],
+        "ci95_relative_pct": [
+          18.1,
+          25.54
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 22.15,
+        "pairs": 20,
+        "pairs_improved": 20,
+        "pairs_worse": 0,
+        "relative_improvement_pct": 21.83,
+        "variant_completion_fraction": 0.614,
+        "variant_deadlocks": 978,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 1022.2,
+        "variant_mean_median_cycle_s": 378.955,
+        "variant_mean_p95_cycle_s": 644.019,
+        "variant_rate_per_sim_hour": 207.6,
+        "variant_unfinished": 1301
+      },
+      "bench_low": {
+        "absolute_change_per_sim_hour": 0.0,
+        "baseline_completion_fraction": 0.967,
+        "baseline_deadlocks": 211,
+        "baseline_failures": 0,
+        "baseline_max_open_task_age_s": 63.2,
+        "baseline_mean_median_cycle_s": 57.04,
+        "baseline_mean_p95_cycle_s": 88.835,
+        "baseline_rate_per_sim_hour": 57.2,
+        "baseline_unfinished": 20,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          -0.5,
+          0.5
+        ],
+        "ci95_relative_pct": [
+          -0.9,
+          0.85
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": -0.08,
+        "pairs": 20,
+        "pairs_improved": 3,
+        "pairs_worse": 3,
+        "relative_improvement_pct": 0.0,
+        "variant_completion_fraction": 0.97,
+        "variant_deadlocks": 79,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 68.2,
+        "variant_mean_median_cycle_s": 47.197,
+        "variant_mean_p95_cycle_s": 72.689,
+        "variant_rate_per_sim_hour": 57.2,
+        "variant_unfinished": 18
+      },
+      "bench_nominal": {
+        "absolute_change_per_sim_hour": -0.3,
+        "baseline_completion_fraction": 0.965,
+        "baseline_deadlocks": 523,
+        "baseline_failures": 0,
+        "baseline_max_open_task_age_s": 122.9,
+        "baseline_mean_median_cycle_s": 67.097,
+        "baseline_mean_p95_cycle_s": 124.101,
+        "baseline_rate_per_sim_hour": 117.9,
+        "baseline_unfinished": 42,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          -1.0,
+          0.4
+        ],
+        "ci95_relative_pct": [
+          -0.84,
+          0.35
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": -0.21,
+        "pairs": 20,
+        "pairs_improved": 4,
+        "pairs_worse": 6,
+        "relative_improvement_pct": -0.25,
+        "variant_completion_fraction": 0.966,
+        "variant_deadlocks": 347,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 200.6,
+        "variant_mean_median_cycle_s": 55.22,
+        "variant_mean_p95_cycle_s": 98.351,
+        "variant_rate_per_sim_hour": 117.6,
+        "variant_unfinished": 41
+      },
+      "bench_retry": {
+        "absolute_change_per_sim_hour": 48.2,
+        "baseline_completion_fraction": 0.36,
+        "baseline_deadlocks": 1212,
+        "baseline_failures": 88,
+        "baseline_max_open_task_age_s": 1419.5,
+        "baseline_mean_median_cycle_s": 592.652,
+        "baseline_mean_p95_cycle_s": 1038.679,
+        "baseline_rate_per_sim_hour": 171.3,
+        "baseline_unfinished": 2761,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          39.4,
+          58.0
+        ],
+        "ci95_relative_pct": [
+          22.57,
+          35.0
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 29.14,
+        "pairs": 20,
+        "pairs_improved": 20,
+        "pairs_worse": 0,
+        "relative_improvement_pct": 28.14,
+        "variant_completion_fraction": 0.473,
+        "variant_deadlocks": 969,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 1481.4,
+        "variant_mean_median_cycle_s": 482.075,
+        "variant_mean_p95_cycle_s": 856.776,
+        "variant_rate_per_sim_hour": 219.5,
+        "variant_unfinished": 2278
+      },
+      "bench_saturated": {
+        "absolute_change_per_sim_hour": 43.8,
+        "baseline_completion_fraction": 0.384,
+        "baseline_deadlocks": 1163,
+        "baseline_failures": 0,
+        "baseline_max_open_task_age_s": 1237.2,
+        "baseline_mean_median_cycle_s": 592.025,
+        "baseline_mean_p95_cycle_s": 1030.314,
+        "baseline_rate_per_sim_hour": 181.6,
+        "baseline_unfinished": 2659,
+        "bootstrap": {
+          "method": "paired, resampling seed pairs",
+          "resamples": 2000,
+          "rng_seed": 0
+        },
+        "ci95_absolute_per_sim_hour": [
+          36.3,
+          51.7
+        ],
+        "ci95_relative_pct": [
+          19.62,
+          29.04
+        ],
+        "headline": "ratio_of_pooled_rates",
+        "mean_per_pair_pct": 24.6,
+        "pairs": 20,
+        "pairs_improved": 20,
+        "pairs_worse": 0,
+        "relative_improvement_pct": 24.12,
+        "variant_completion_fraction": 0.488,
+        "variant_deadlocks": 1015,
+        "variant_failures": 0,
+        "variant_max_open_task_age_s": 1421.7,
+        "variant_mean_median_cycle_s": 461.768,
+        "variant_mean_p95_cycle_s": 831.383,
+        "variant_rate_per_sim_hour": 225.4,
+        "variant_unfinished": 2216
+      }
+    },
+    "rejected_pairs": [],
+    "variant_policy": "variant"
+  }
+}
