@@ -1,0 +1,147 @@
+<?xml version="1.0"?>
+<!-- Generated from scenario "bench_saturated" by generate_world.py. Do not edit by hand. -->
+<sdf version="1.9">
+  <world name="warehouse">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <direction>-0.3 0.2 -0.9</direction>
+    </light>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision"><geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry></collision>
+        <visual name="visual"><geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <material><ambient>0.85 0.85 0.85 1</ambient><diffuse>0.85 0.85 0.85 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="wall_south">
+      <static>true</static>
+      <pose>10.000 -4.000 0.500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>24.200 0.200 1.000</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>24.200 0.200 1.000</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.5 0.5 0.5 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="wall_north">
+      <static>true</static>
+      <pose>10.000 8.000 0.500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>24.200 0.200 1.000</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>24.200 0.200 1.000</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.5 0.5 0.5 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-2.000 2.000 0.500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.200 12.200 1.000</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.200 12.200 1.000</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.5 0.5 0.5 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="wall_east">
+      <static>true</static>
+      <pose>22.000 2.000 0.500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.200 12.200 1.000</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.200 12.200 1.000</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.5 0.5 0.5 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="dock_rcv1">
+      <static>true</static>
+      <pose>0.000 -2.000 0.005 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.9 0.9 0.01</size></box></geometry>
+          <material><ambient>0.2 0.7 0.2 1</ambient><diffuse>0.2 0.7 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="dock_rcv2">
+      <static>true</static>
+      <pose>4.000 -2.000 0.005 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.9 0.9 0.01</size></box></geometry>
+          <material><ambient>0.2 0.7 0.2 1</ambient><diffuse>0.2 0.7 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="dock_shp1">
+      <static>true</static>
+      <pose>16.000 -2.000 0.005 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.9 0.9 0.01</size></box></geometry>
+          <material><ambient>0.7 0.2 0.2 1</ambient><diffuse>0.7 0.2 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="dock_shp2">
+      <static>true</static>
+      <pose>20.000 -2.000 0.005 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.9 0.9 0.01</size></box></geometry>
+          <material><ambient>0.7 0.2 0.2 1</ambient><diffuse>0.7 0.2 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="dock_sto1">
+      <static>true</static>
+      <pose>4.000 6.000 0.005 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.9 0.9 0.01</size></box></geometry>
+          <material><ambient>0.9 0.6 0.1 1</ambient><diffuse>0.9 0.6 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="dock_sto2">
+      <static>true</static>
+      <pose>8.000 6.000 0.005 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.9 0.9 0.01</size></box></geometry>
+          <material><ambient>0.9 0.6 0.1 1</ambient><diffuse>0.9 0.6 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="dock_sto3">
+      <static>true</static>
+      <pose>12.000 6.000 0.005 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.9 0.9 0.01</size></box></geometry>
+          <material><ambient>0.9 0.6 0.1 1</ambient><diffuse>0.9 0.6 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="dock_sto4">
+      <static>true</static>
+      <pose>16.000 6.000 0.005 0 0 0</pose>
+      <link name="link">
+        <visual name="visual"><geometry><box><size>0.9 0.9 0.01</size></box></geometry>
+          <material><ambient>0.9 0.6 0.1 1</ambient><diffuse>0.9 0.6 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <include>
+      <uri>model://amr</uri>
+      <name>r1</name>
+      <pose>0.000 6.000 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://amr</uri>
+      <name>r2</name>
+      <pose>20.000 6.000 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://amr</uri>
+      <name>r3</name>
+      <pose>8.000 -2.000 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://amr</uri>
+      <name>r4</name>
+      <pose>12.000 -2.000 0 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

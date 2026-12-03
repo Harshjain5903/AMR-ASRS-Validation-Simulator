@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<!-- Differential-drive AMR for the validation simulator.
+     Wheel radius 0.10 m, track width 0.50 m, footprint radius about 0.35 m.
+     Authored for Gazebo Harmonic (SDF 1.9). Not yet run in Gazebo in the
+     environment where this repository was written. -->
+<sdf version="1.9">
+  <model name="amr">
+    <link name="base_link">
+      <pose>0 0 0.15 0 0 0</pose>
+      <inertial>
+        <mass>40.0</mass>
+        <inertia><ixx>0.97</ixx><iyy>1.33</iyy><izz>2.03</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="chassis_collision">
+        <geometry><box><size>0.60 0.44 0.20</size></box></geometry>
+      </collision>
+      <visual name="chassis_visual">
+        <geometry><box><size>0.60 0.44 0.20</size></box></geometry>
+        <material><ambient>0.1 0.3 0.7 1</ambient><diffuse>0.1 0.3 0.7 1</diffuse></material>
+      </visual>
+      <!-- tote deck: visual only, the loaded footprint stays inside the chassis -->
+      <visual name="deck_visual">
+        <pose>0 0 0.12 0 0 0</pose>
+        <geometry><box><size>0.50 0.40 0.04</size></box></geometry>
+        <material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material>
+      </visual>
+      <collision name="front_caster_collision">
+        <pose>0.24 0 -0.10 0 0 0</pose>
+        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <surface><friction><ode><mu>0.0</mu><mu2>0.0</mu2></ode></friction></surface>
+      </collision>
+      <collision name="rear_caster_collision">
+        <pose>-0.24 0 -0.10 0 0 0</pose>
+        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <surface><friction><ode><mu>0.0</mu><mu2>0.0</mu2></ode></friction></surface>
+      </collision>
+    </link>
+
+    <link name="left_wheel">
+      <pose>0 0.25 0.10 -1.5708 0 0</pose>
+      <inertial>
+        <mass>1.5</mass>
+        <inertia><ixx>0.0043</ixx><iyy>0.0043</iyy><izz>0.0075</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry><cylinder><radius>0.10</radius><length>0.04</length></cylinder></geometry>
+        <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+      </collision>
+      <visual name="visual">
+        <geometry><cylinder><radius>0.10</radius><length>0.04</length></cylinder></geometry>
+        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <link name="right_wheel">
+      <pose>0 -0.25 0.10 -1.5708 0 0</pose>
+      <inertial>
+        <mass>1.5</mass>
+        <inertia><ixx>0.0043</ixx><iyy>0.0043</iyy><izz>0.0075</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry><cylinder><radius>0.10</radius><length>0.04</length></cylinder></geometry>
+        <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+      </collision>
+      <visual name="visual">
+        <geometry><cylinder><radius>0.10</radius><length>0.04</length></cylinder></geometry>
+        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <joint name="left_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>left_wheel</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis>
+    </joint>
+    <joint name="right_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>right_wheel</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis>
+    </joint>
+
+    <!-- Topics default to /model/<name>/cmd_vel and /model/<name>/odometry. -->
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.50</wheel_separation>
+      <wheel_radius>0.10</wheel_radius>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <max_linear_acceleration>1.0</max_linear_acceleration>
+      <min_linear_acceleration>-1.0</min_linear_acceleration>
+      <max_linear_velocity>1.0</max_linear_velocity>
+      <min_linear_velocity>-1.0</min_linear_velocity>
+      <max_angular_velocity>1.5</max_angular_velocity>
+      <min_angular_velocity>-1.5</min_angular_velocity>
+    </plugin>
+  </model>
+</sdf>
