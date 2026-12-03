@@ -1,0 +1,11 @@
+# Assert, clear or resume a simulated stop. Clearing does not resume.
+uint8 ASSERT=0
+uint8 CLEAR=1
+uint8 RESUME=2
+
+uint8 command
+string scope               # "all" or a robot id
+string reason
+---
+bool accepted
+string message

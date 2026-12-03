@@ -1,0 +1,23 @@
+# Drive one graph edge to its end node. The identifiers let the orchestrator
+# reject a result from an older goal, attempt or run.
+string goal_id
+uint32 generation
+uint32 run_epoch
+string edge_id
+string to_node
+float64 x_m                # target position in the map frame
+float64 y_m
+---
+uint8 SUCCEEDED=0
+uint8 ABORTED=1
+uint8 CANCELED=2
+uint8 REJECTED=3
+
+uint8 status
+string reason
+string goal_id
+uint32 generation
+uint32 run_epoch
+---
+float64 distance_remaining_m
+float64 speed_mps

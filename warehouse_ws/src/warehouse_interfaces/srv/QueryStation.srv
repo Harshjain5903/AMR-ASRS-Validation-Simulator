@@ -1,0 +1,11 @@
+# Bounded read-only snapshot of one station, for diagnostics.
+string station_id
+---
+bool found
+bool online
+uint32 slots
+string[] queue             # robots waiting for a permit, FIFO
+string[] permits           # robots admitted to the dock zone
+string[] active_transfers
+string[] items             # at most 50
+builtin_interfaces/Time stamp
